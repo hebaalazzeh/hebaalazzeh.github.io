@@ -814,7 +814,7 @@ const recommendations = [
 /* ---------- RENDER ---------- */
 $('#companyPills').innerHTML = companies.map(c=>`<span class="pill">${esc(c)}</span>`).join('');
 
-const tick = ["Graduating December 2026","<em>✦</em>","UC Berkeley Computer Science","<em>✦</em>","SWE Intern @ Google","<em>✦</em>","AI Researcher @ Stanford","<em>✦</em>","Open to new-grad opportunities","<em>✦</em>"].join(' ');
+const tick = ["Graduating December 2026","<em>✦</em>","UC Berkeley Computer Science","<em>✦</em>","SWE Intern @ Google","<em>✦</em>","AI Researcher @ Stanford","<em>✦</em>"].join(' ');
 $('#ticker').innerHTML = `<span>${tick}</span><span>${tick}</span>`;
 
 const orgHTML = orgs.map(o=>`<span class="chip">${esc(o)}</span>`).join('');
