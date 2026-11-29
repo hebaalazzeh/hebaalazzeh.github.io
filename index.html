@@ -386,7 +386,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .orgs{margin-top:62px}
 .orgs .lbl{text-align:center;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
 .marq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.marq .row{display:inline-flex;gap:10px;white-space:nowrap;animation:marq 60s linear infinite}
+.marq .row{display:inline-flex;gap:10px;white-space:nowrap;animation:marq 70s linear infinite}
+.marq .row .chip{margin-right:0}
 .marq:hover .row{animation-play-state:paused}
 .marq .chip{font-weight:500;background:rgba(216,180,122,.1);color:#EFE3C8;border:1px solid rgba(216,180,122,.3);padding:7px 15px;font-size:14px}
 
@@ -617,6 +618,7 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
 [data-theme=light] .on-paper .sh .ar{color:var(--thread)!important}
 [data-theme=light] .on-paper .chip{border-color:rgba(33,23,18,.25);background:rgba(255,255,255,.35)}
 [data-theme=light] .on-paper .orgs .lbl{color:var(--muted)}
+[data-theme=light] .marq .chip{color:var(--ink);background:rgba(255,255,255,.45);border-color:rgba(120,85,40,.35)}
 [data-theme=light] .rug::after,[data-theme=light] .on-paper::after{display:none}
 [data-theme=light] .on-paper::before{display:none}
 [data-theme=light] .moon{box-shadow:16px 10px 0 0 #C9A45C;filter:none}
@@ -1139,7 +1141,7 @@ root.setProperty('--field',fieldTile); root.setProperty('--bandH',bandH); root.s
 /* ---------- DATA (carried over from the previous site) ---------- */
 const companies = ["Google","Stanford","Snap Inc.","Uber","YC Startup School '26"];
 
-const orgs = ["Google","Y Combinator","Snap","Uber","Stanford","Berkeley","NVIDIA","MongoDB","Salesforce","Kodely","SMCCCD","Tessellations","LinkedIn","ColorStack","Girls Who Code","Rewriting The Code","Break Through Tech","Harvard WECode","Columbia University","Cornell Tech","BNY","Liberty Mutual","GDC"];
+const orgs = ["Google","Y Combinator","Snap","Uber","Stanford","Berkeley","NVIDIA","MongoDB","Salesforce","Kodely"];
 
 const highlights = [
   {big:"G", title:"SWE Intern @ Google", subtitle:"Google Cloud Platform & Python SDK", detail:"Currently interning at Google, building developer tooling on the Cloud Platform & Python SDK team. ☁️", peek:"cloud.python.sdk", link:"https://www.linkedin.com/posts/a-warm-welcome-to-this-years-class-of-google-ugcPost-7475580501425156096-UUKJ/", linkLabel:"Google featured me!"},
@@ -1512,7 +1514,7 @@ const tickItems = ["cs @ uc berkeley","prev @ google, uber, snapchat","ai resear
 const tk = tickItems.map(t=>`<span>${esc(t)}</span><em>✦</em>`).join('');
 $('#ticker').innerHTML = tk + tk;
 const orgHTML = orgs.map(o=>`<span class="chip">${esc(o)}</span>`).join('');
-$('#orgRow').innerHTML = orgHTML + orgHTML;
+$('#orgRow').innerHTML = orgHTML.repeat(4);
 
 /* backgammon (tawleh) board with Damascene marquetry, drawn as SVG */
 function boardSVG(){
