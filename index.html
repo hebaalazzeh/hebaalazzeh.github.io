@@ -169,7 +169,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .dial:hover{transform:scale(1.05)}
 .dial:active{transform:scale(.96)}
 .dlbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4b4335;margin-top:-6px}
-.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
+.presets{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;width:100%}
 .presets button{height:26px;border-radius:5px;border:none;font-family:var(--mono);font-size:11px;font-weight:600;color:#3b3226;background:linear-gradient(#efe8da,#cdc3ae);box-shadow:0 2px 0 #8d8169,inset 0 1px 0 #fff;transition:transform .15s,background .2s}
 .presets button:active{transform:translateY(2px);box-shadow:0 0 0 #8d8169}
 .presets button.on{background:linear-gradient(#e9c477,#c9a45c);color:#2a1f0e}
@@ -196,7 +196,7 @@ button{font:inherit;cursor:pointer;color:inherit}
   .tv{grid-template-columns:1fr;padding:14px;gap:10px;border-radius:20px;--ry:-6deg;--rx:3deg}
   .panel{flex-direction:row;border-left:0;border-top:2px solid rgba(0,0,0,.08);padding:10px 4px 0;justify-content:space-between}
   .grille{display:none}
-  .presets{grid-template-columns:repeat(6,minmax(26px,1fr));flex:1;gap:5px}
+  .presets{grid-template-columns:repeat(4,minmax(26px,1fr));flex:1;gap:5px}
   .panel .brand,.panel .dlbl{display:none}
   .moon{display:none}
   .dial{width:52px;height:52px}
@@ -371,18 +371,44 @@ button{font:inherit;cursor:pointer;color:inherit}
 .on-paper>*{position:relative;z-index:1}
 
 /* about */
-.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
-.about .bio{font-size:19px;line-height:1.75;font-family:var(--serif)}
-.about .bio::first-letter{float:left;font-size:4.2em;line-height:.82;padding:6px 10px 0 0;color:var(--thread);font-weight:800}
-.about .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.about .facts .chip{border-color:rgba(33,23,18,.25)}
-.mag{padding:18px;transform:rotate(-2deg);max-width:380px;margin:0 auto}
-.mag .head{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--ink);padding-bottom:6px;margin-bottom:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
-.mag .head .ar{font-size:14px;letter-spacing:0}
-.mag .pic{aspect-ratio:4/5;background:#efe7d6;position:relative;overflow:hidden}
-.mag .pic img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
-.mag .pic::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.35))}
-.mag .pic b{position:absolute;left:12px;bottom:10px;z-index:2;color:#fff;font-family:var(--ruqaa);font-size:34px;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.about{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:72px;align-items:center;max-width:1060px;margin:0 auto}
+.arch{position:relative;max-width:340px;margin:0 auto;width:100%}
+.arch::before{content:"";position:absolute;inset:-14px -14px 14px 14px;border:1px solid rgba(216,180,122,.6);border-radius:200px 200px 6px 6px}
+.arch-in{position:relative;aspect-ratio:4/5;border-radius:200px 200px 6px 6px;overflow:hidden;background:#1a2550;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.arch-in img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.arch figcaption{position:absolute;right:-6px;bottom:-26px;font-family:var(--ruqaa);font-size:44px;color:#D8B47A;line-height:1}
+.about-txt .lede{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(26px,2.8vw,36px);line-height:1.25;letter-spacing:-.01em}
+.about-txt .bio{margin-top:22px;font-size:17.5px;line-height:1.8;opacity:.85;max-width:560px}
+.sig{display:flex;align-items:baseline;gap:16px;margin-top:30px;padding-top:20px;border-top:1px solid rgba(216,180,122,.3);max-width:560px}
+.sig .ar{font-family:var(--ruqaa);font-size:30px;color:#D8B47A}
+.sig span:last-child{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+/* commit grid */
+.commits{max-width:1060px;margin:84px auto 0;padding:30px 32px 24px;border:1px solid rgba(216,180,122,.25);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01))}
+.ch-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.ch-h .ar{display:block;color:#D8B47A;font-size:18px;text-align:left}
+.ch-h h3{font-family:var(--serif);font-style:italic;font-weight:600;font-size:28px;line-height:1.1}
+.ch-t{text-align:right}
+.ch-t b{display:block;font-family:var(--serif);font-size:40px;font-weight:700;line-height:1;color:#E9C477}
+.ch-t span{font-size:12.5px;opacity:.7}
+.gh-scroll{overflow-x:auto;padding-bottom:6px;scrollbar-width:thin;scrollbar-color:rgba(216,180,122,.4) transparent}
+.gh-months{display:grid;grid-template-columns:repeat(53,minmax(11px,1fr));gap:3px;font-family:var(--mono);font-size:10.5px;opacity:.6;margin-bottom:6px;min-width:700px}
+.gh{display:grid;grid-template-columns:repeat(53,minmax(11px,1fr));grid-template-rows:repeat(7,auto);grid-auto-flow:column;gap:3px;min-width:700px}
+.gh i{aspect-ratio:1;border-radius:3px;background:rgba(216,180,122,.08);opacity:0;transform:scale(.3);transition:opacity .5s,transform .5s var(--ease),background .3s}
+.commits.in .gh i{opacity:1;transform:none}
+.gh i:hover{outline:1px solid #E9C477;outline-offset:1px}
+.gh .l1,.lg .l1{background:rgba(216,180,122,.32)}.gh .l2,.lg .l2{background:rgba(216,180,122,.55)}.gh .l3,.lg .l3{background:rgba(216,180,122,.8)}.gh .l4,.lg .l4{background:#F0CF85;box-shadow:0 0 8px rgba(240,207,133,.55)}
+.ch-f{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px;font-size:13px}
+.ch-f a{color:#D8B47A;font-weight:600;text-decoration:none}
+.ch-f a:hover{text-decoration:underline;text-underline-offset:3px}
+.gh-note{opacity:.6;font-size:12.5px}
+.lg{display:flex;align-items:center;gap:4px;opacity:.75;font-size:12px}
+.lg i{width:11px;height:11px;border-radius:3px;background:rgba(216,180,122,.08)}
+[data-theme=light] .commits{border-color:rgba(120,85,40,.3);background:rgba(255,255,255,.35)}
+[data-theme=light] .gh i,[data-theme=light] .lg i{background:rgba(120,85,40,.1)}
+[data-theme=light] .gh .l1,[data-theme=light] .lg .l1{background:#E6C88C}[data-theme=light] .gh .l2,[data-theme=light] .lg .l2{background:#C99A4E}[data-theme=light] .gh .l3,[data-theme=light] .lg .l3{background:#9C6B2E}[data-theme=light] .gh .l4,[data-theme=light] .lg .l4{background:#6E1A20;box-shadow:none}
+[data-theme=light] .ch-t b,[data-theme=light] .ch-h .ar,[data-theme=light] .ch-f a,[data-theme=light] .sig .ar,[data-theme=light] .arch figcaption{color:#8E1F26}
+[data-theme=light] .arch::before,[data-theme=light] .sig{border-color:rgba(120,85,40,.4)}
+@media (max-width:860px){.about{gap:56px}.arch{max-width:270px}.commits{padding:22px 18px 18px;margin-top:60px}.ch-t{text-align:left}}
 .orgs{margin-top:62px}
 .orgs .lbl{text-align:center;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
 .marq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -768,35 +794,25 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
               <p class="tag1">Software Engineer &amp; AI Researcher</p>
             </div>
             <div class="ch" data-ch="2">
+              <p class="kick">Now broadcasting</p>
               <p class="big ar" lang="ar">مهندسة برمجيات وباحثة في الذكاء الاصطناعي</p>
-              <p>UC Berkeley Computer Science · San Francisco Bay Area</p>
-              <div class="pills" id="companyPills"></div>
+              <p>Software Engineer &amp; AI Researcher<br>UC Berkeley Computer Science</p>
+              <p class="big" style="margin-top:12px">Class of Dec 2026</p>
             </div>
             <div class="ch" data-ch="3">
-              <p class="kick">Now broadcasting</p>
-              <p class="big">Class of Dec 2026</p>
-              <p class="ar" lang="ar" style="font-size:clamp(17px,2.2vw,24px)">دفعة ٢٠٢٦ · جامعة بيركلي</p>
-              <p>prev @ Google, Uber, Snapchat · AI research @ Stanford</p>
-            </div>
-            <div class="ch" data-ch="4">
               <p class="kick">Tonight's programme</p>
               <ul class="guide">
                 <li><a href="#listen"><b>8:00</b>The Listening Room</a></li>
                 <li><a href="#highlights"><b>8:30</b>Highlights</a></li>
                 <li><a href="#research"><b>9:00</b>Research &amp; Publications</a></li>
                 <li><a href="#projects"><b>9:30</b>Projects</a></li>
-                <li><a href="#leadership"><b>10:00</b>Leadership</a></li>
+                <li><a href="#commits"><b>10:00</b>Commit History</a></li>
               </ul>
             </div>
-            <div class="ch" data-ch="5">
-              <p class="kick">On the air</p>
-              <p class="big" style="font-size:clamp(18px,2vw,26px)">cs @ uc berkeley ✦ prev @ google, uber, snapchat</p>
-              <p>ai research @ stanford ✦ linkedIn next gen voices creator ✦ colorstack ✦ rtc ✦ gwc ✦ cal hacks ’26 ✦ ghc ’26 ✦ yc su ’26</p>
-            </div>
-            <div class="ch" data-ch="6">
+            <div class="ch" data-ch="4">
               <p class="kick">Call in · اتصل بنا</p>
               <p class="big" style="font-size:clamp(18px,2.2vw,28px)">alazzehheba@gmail.com</p>
-              <p class="tvlinks"><a href="https://www.linkedin.com/in/heba-alazzeh/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/hebaalazzeh" target="_blank" rel="noopener">GitHub</a> · <a href="https://x.com/alazzehheba" target="_blank" rel="noopener">X @alazzehheba</a></p>
+              <p class="tvlinks"><a href="https://www.linkedin.com/in/heba-alazzeh/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/hebaalazzeh" target="_blank" rel="noopener">GitHub</a> · <a href="https://x.com/alazzehheba" target="_blank" rel="noopener">X</a></p>
             </div>
             <div class="osd" id="osd">CH 01</div>
             <div class="static" id="static"></div><div class="scan"></div><div class="crt"></div>
@@ -860,14 +876,17 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
   <div class="wrap">
     <div class="sh rv"><span class="ar">عنّي</span><h2>About Me</h2><span class="orn"></span></div>
     <div class="about">
-      <div class="paper mag rv">
-        <div class="head"><span>Feature</span><span class="ar">مقابلة</span><span>p. 07</span></div>
-        <div class="pic"><img src="assets/headshot.jpg" alt="" width="600" height="600"><b class="ar">هبة</b></div>
+      <figure class="arch rv"><div class="arch-in"><img src="assets/headshot.jpg" alt="Heba Alazzeh" width="600" height="600"></div></figure>
+      <div class="about-txt rv">
+        <p class="lede">Hi, my name is Heba, and I am a Computer Science student at UC Berkeley.</p>
+        <p class="bio">I am passionate about building accessible, impactful technology and using software to solve real-world problems. I am driven by a desire to build technology that empowers people and communities, grounded in hands-on technical experience and collaborative problem-solving.</p>
+        <div class="sig"><span class="ar">هبة العزة</span><span>Heba Alazzeh</span></div>
       </div>
-      <div class="rv">
-        <p class="bio">Hi, my name is Heba, and I am a Computer Science student at UC Berkeley. I am passionate about building accessible, impactful technology and using software to solve real-world problems. I am driven by a desire to build technology that empowers people and communities, grounded in hands-on technical experience and collaborative problem-solving.</p>
-        <div class="facts"><span class="chip">🎓 Graduating December 2026</span><span class="chip">UC Berkeley · B.A. Computer Science</span><span class="chip">📍 San Francisco Bay Area</span></div>
-      </div>
+    </div>
+    <div class="commits rv" id="commits">
+      <div class="ch-h"><div><span class="ar">سجلّ الإنجاز</span><h3>Commit history</h3></div><div class="ch-t"><b id="ghTotal">–</b><span>contributions in the last year</span></div></div>
+      <div class="gh-scroll"><div class="gh-months" id="ghMonths"></div><div class="gh" id="gh" role="img" aria-label="GitHub contribution graph"></div></div>
+      <div class="ch-f"><a href="https://github.com/hebaalazzeh" target="_blank" rel="noopener">github.com/hebaalazzeh ↗</a><span class="gh-note" id="ghNote"></span><span class="lg">Less <i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i> More</span></div>
     </div>
     <div class="orgs"><div class="lbl">Organizations &amp; Companies</div><div class="marq"><div class="row" id="orgRow"></div></div></div>
   </div>
@@ -975,7 +994,7 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
       <a href="mailto:alazzehheba@gmail.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>alazzehheba@gmail.com<span class="go">→</span></a>
       <a href="https://www.linkedin.com/comm/mynetwork/discovery-see-all?usecase=PEOPLE_FOLLOWS&followMember=heba-alazzeh" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span>Follow on LinkedIn<span class="go">→</span></a>
       <a href="https://github.com/hebaalazzeh" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg></span>GitHub<span class="go">→</span></a>
-      <a href="https://x.com/alazzehheba" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 1.2h3.7l-8 9.2 9.4 12.4h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9zm-1.3 19.5h2L6.5 3.2H4.3l13.3 17.5z"/></svg></span>@alazzehheba on X<span class="go">→</span></a>
+      <a href="https://x.com/alazzehheba" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 1.2h3.7l-8 9.2 9.4 12.4h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9zm-1.3 19.5h2L6.5 3.2H4.3l13.3 17.5z"/></svg></span>X<span class="go">→</span></a>
     </div>
   </div>
 </section>
@@ -1509,7 +1528,7 @@ new IntersectionObserver(es=>es.forEach(e=>{
 }),{threshold:[0,.35]}).observe(player);
 
 /* ================= OTHER SECTIONS ================= */
-$('#companyPills').innerHTML = companies.map(c=>`<span class="chip">${esc(c)}</span>`).join('');
+if($('#companyPills')) $('#companyPills').innerHTML = companies.map(c=>`<span class="chip">${esc(c)}</span>`).join('');
 const tickItems = ["cs @ uc berkeley","prev @ google, uber, snapchat","ai research @ stanford","linkedIn next gen voices creator","colorstack","rtc","gwc","cal hacks ’26","ghc ’26","yc su ’26"];
 const tk = tickItems.map(t=>`<span>${esc(t)}</span><em>✦</em>`).join('');
 $('#ticker').innerHTML = tk + tk;
@@ -1687,6 +1706,29 @@ siftFx();
   osd.classList.add('show'); osdT=setTimeout(()=>osd.classList.remove('show'),1800); auto();
 }
 
+/* GitHub contribution grid (live data on the published site) */
+{
+  const gh=$('#gh'), box=$('#commits');
+  const draw=(days,total,note)=>{
+    const first=new Date(days[0].date+'T00:00:00'); const pad=first.getDay();
+    const cells=[...Array(pad).fill(null),...days].slice(-371);
+    gh.innerHTML=cells.map((d,i)=>{ const col=Math.floor(i/7);
+      return d?`<i class="l${d.level}" style="transition-delay:${(col*14+(i%7)*20)}ms" title="${d.count} contribution${d.count===1?'':'s'} on ${new Date(d.date+'T00:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}"></i>`:'<i style="visibility:hidden"></i>'; }).join('');
+    const mo=new Array(53).fill('');
+    cells.forEach((d,i)=>{ if(d && d.date.endsWith('-01')||(d&&i<7&&i===pad)){ const c=Math.floor(i/7); if(c<52) mo[c]=new Date(d.date+'T00:00:00').toLocaleDateString('en-US',{month:'short'}); }});
+    $('#ghMonths').innerHTML=mo.map(m=>`<span>${m}</span>`).join('');
+    $('#ghTotal').textContent = total==null?'–':total.toLocaleString();
+    $('#ghNote').textContent = note||'';
+    const sc=document.querySelector('.gh-scroll'); sc.scrollLeft=sc.scrollWidth;
+  };
+  const empty=()=>{ const days=[]; const t=new Date(); for(let k=364;k>=0;k--){ const d=new Date(t); d.setDate(t.getDate()-k); days.push({date:d.toISOString().slice(0,10),count:0,level:0}); } return days; };
+  draw(empty(),null,'Loading activity…');
+  fetch('https://github-contributions-api.jogruber.de/v4/hebaalazzeh?y=last').then(r=>{ if(!r.ok) throw 0; return r.json(); })
+    .then(j=>{ const days=(j.contributions||[]).filter(d=>d&&d.date); if(!days.length) throw 0;
+      const was=box.classList.contains('in'); box.classList.remove('in'); draw(days, j.total&&j.total.lastYear, '');
+      if(was) requestAnimationFrame(()=>requestAnimationFrame(()=>box.classList.add('in'))); })
+    .catch(()=>{ $('#ghNote').textContent='Live activity shows on the published site.'; });
+}
 /* reveal, nav, progress */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
