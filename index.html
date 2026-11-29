@@ -92,7 +92,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .paper::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:.35;mix-blend-mode:multiply;
   background:radial-gradient(ellipse at 20% 10%,transparent 50%,rgba(150,110,60,.25)),
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.stitched{border:10px solid transparent;border-image:var(--stitchframe) 10 round}
+.stitched{outline:1px solid rgba(160,120,60,.35);outline-offset:-10px}
 
 /* ---------- top bar ---------- */
 .bar{position:sticky;top:0;z-index:50;background:rgba(7,13,34,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
@@ -109,7 +109,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .ib svg{width:16px;height:16px}
 .menu{display:none}
 .mnav{display:none}
-.bar .band{height:10px;background-size:auto 10px;background-color:#0A1229;opacity:.85}
+.bar .band{display:none;height:10px;background-size:auto 10px;background-color:#0A1229;opacity:.85}
 .progress{height:2px;background:var(--saffron);transform-origin:0 50%;transform:scaleX(0)}
 
 /* ---------- hero ---------- */
@@ -219,7 +219,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .sh .ar{display:block;font-size:clamp(28px,3.2vw,42px);line-height:1.1;color:#D8B47A;font-weight:700;margin-bottom:6px}
 .sh h2{font-family:var(--serif);font-weight:600;font-style:italic;font-size:clamp(36px,4.4vw,58px);line-height:1.05;letter-spacing:-.005em}
 .sh p{max-width:560px;margin:12px auto 0;opacity:.85}
-.sh .orn{display:block;width:210px;height:20px;margin:16px auto 0;background-image:var(--band);background-size:auto 20px;background-position:center;background-color:transparent}
+.sh .orn{display:block;width:160px;height:9px;margin:18px auto 0;background:linear-gradient(90deg,transparent,rgba(216,180,122,.8) 40%,transparent 40% 60%,rgba(216,180,122,.8) 60%,transparent) center/100% 1px no-repeat;position:relative}
+.sh .orn::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;background:#D8B47A;transform:rotate(45deg)}
 .on-paper .sh .ar{color:var(--thread)}
 .rug .sh{text-shadow:none}
 .sec{padding:110px 0}
@@ -306,7 +307,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .spot-fb a{color:var(--saffron);font-weight:600}
 .spot.nudge{animation:nudge .6s ease 2}
 @keyframes nudge{50%{box-shadow:0 0 0 3px rgba(224,169,63,.6)}}
-.alb .cover-art .ct{display:none}
+.alb .cover-art .ct small{display:none}
+.alb .cover-art .ct{justify-content:flex-end}
 .hint .hm{display:none}
 .hint.gone{opacity:0;pointer-events:none}
 
@@ -347,14 +349,17 @@ button{font:inherit;cursor:pointer;color:inherit}
 .alb.cur{background:rgba(0,0,0,.28)}
 .alb.cur .art .cover-art{box-shadow:0 0 0 2px var(--saffron),0 8px 16px -6px rgba(0,0,0,.9)}
 .alb.cur .cap::before{content:"▶ now playing";display:block;font-family:var(--mono);font-size:10.5px;color:var(--saffron);letter-spacing:.06em;margin-bottom:2px}
-.cover-art{width:100%;height:100%;position:relative;background:var(--c);display:block;overflow:hidden}
-.cover-art .mot{position:absolute;inset:8% 9% 24%;background-image:var(--m);background-size:contain;background-repeat:no-repeat;background-position:center}
-.cover-art .ct{position:absolute;left:8%;right:8%;bottom:6%;color:#F5EBD5;font-family:var(--serif);font-weight:700;font-size:clamp(10px,1.1vw,14px);line-height:1.05}
-.cover-art .ct small{display:block;font-family:var(--mono);font-weight:400;font-size:max(10.5px,.62em);white-space:nowrap;letter-spacing:.08em;opacity:.85;margin-top:2px;text-transform:uppercase}
-.cover-art .ed{position:absolute;inset:0;border:1px solid rgba(255,255,255,.15)}
-.cover-art .no{position:absolute;right:8%;top:6%;font-family:var(--ar);font-size:clamp(12px,1.4vw,18px);color:#F5EBD5;opacity:.85}
-.lid .sleeve .cover-art .ct{font-size:clamp(12px,1.6vw,18px)}
-.lid .sleeve .cover-art .no{font-size:clamp(16px,2vw,24px)}
+.cover-art{width:100%;height:100%;position:relative;background:var(--c);display:block;overflow:hidden;container-type:inline-size;
+  background-image:radial-gradient(circle at 30% 20%,rgba(255,255,255,.10),transparent 55%),linear-gradient(160deg,rgba(255,255,255,.04),rgba(0,0,0,.18))}
+.cover-art .ed{position:absolute;inset:6%;border:1px solid color-mix(in srgb,var(--ac) 60%,transparent)}
+.cover-art .nm{position:absolute;left:12%;right:12%;top:50%;transform:translateY(-58%);text-align:center;color:var(--ac);font-family:var(--serif);font-weight:600;font-style:italic;font-size:15cqi;line-height:1.02;letter-spacing:-.01em}
+.cover-art .ct{position:absolute;left:12%;right:12%;bottom:11%;display:flex;justify-content:space-between;align-items:baseline;color:var(--ac);opacity:.85}
+.cover-art .ct small{font-family:var(--mono);font-size:max(8px,6.5cqi);letter-spacing:.14em;text-transform:uppercase}
+.cover-art .no{font-family:var(--ar);font-size:max(10px,10cqi);line-height:1}
+.cover-art .logo{position:absolute;left:22%;right:22%;top:20%;height:46%;width:56%;object-fit:contain;display:block}
+.cover-art.has-logo .nm{display:none}
+.cover-art.lt{background-image:radial-gradient(circle at 30% 20%,rgba(255,255,255,.4),transparent 55%)}
+.alb .cover-art .nm{font-size:16cqi}
 
 /* ---------- paper sections ---------- */
 .on-paper{background:#0D1838;color:var(--cream);position:relative}
@@ -390,7 +395,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .pc{position:absolute;left:50%;bottom:0;width:196px;height:286px;margin-left:-98px;border-radius:14px;cursor:pointer;
   transform-origin:50% 135%;transform:translateX(var(--x)) rotate(var(--r));transition:transform .55s var(--ease),box-shadow .4s;
   background:#F7EFDD;color:var(--ink);box-shadow:0 2px 0 #d9ccb2,0 18px 30px -12px rgba(0,0,0,.7);outline:none}
-.pc::before{content:"";position:absolute;inset:9px;border-radius:9px;border:8px solid transparent;border-image:var(--stitchframe) 10 round;pointer-events:none}
+.pc::before{content:"";position:absolute;inset:9px;border-radius:9px;border:1px solid rgba(142,31,38,.35);pointer-events:none}
 .pc{transition:transform .55s var(--ease),box-shadow .4s,filter .4s}
 .hand:hover .pc:not(:hover):not(.up),.hand.has-up .pc:not(.up):not(:hover){filter:brightness(.62) saturate(.8)}
 .pc:hover,.pc:focus-visible,.pc.up{transform:translateX(var(--x)) translateY(-60px) rotate(calc(var(--r) * .2)) scale(1.08);z-index:10;
@@ -438,7 +443,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 /* education */
 .edu{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .school{padding:26px 28px}
-.school .t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.school .t{display:flex;flex-direction:column;gap:4px}
 .school h3{font-family:var(--serif);font-size:26px;line-height:1.15}
 .school .per{font-family:var(--mono);font-size:12px;color:var(--muted)}
 .school .deg{color:var(--thread);font-weight:600;margin-top:4px}
@@ -452,7 +457,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .course h4{font-family:var(--serif);font-size:20px;margin-bottom:12px}
 .course ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14.5px}
 .course li{display:flex;gap:9px;align-items:center}
-.course li::before{content:"";width:9px;height:9px;background:var(--thread);transform:rotate(45deg);flex:none}
+.course li::before{content:"";width:6px;height:6px;background:#A67A3D;transform:rotate(45deg);flex:none}
 
 /* research */
 .res{display:grid;grid-template-columns:1fr 1fr;gap:28px}
@@ -463,7 +468,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .rcard .role{color:var(--thread);font-weight:600;margin:4px 0 12px}
 .rcard ul{list-style:none}
 .rcard li{padding:10px 0 10px 24px;border-top:1px dashed rgba(33,23,18,.25);position:relative;font-size:14.5px}
-.rcard li::before{content:"✕";position:absolute;left:0;top:10px;color:var(--thread);font-size:12px;font-weight:700}
+.rcard li::before{content:"";position:absolute;left:2px;top:17px;width:6px;height:6px;background:#A67A3D;transform:rotate(45deg)}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 
 /* projects */
@@ -490,7 +495,22 @@ button{font:inherit;cursor:pointer;color:inherit}
 .rug .more .btn{background:rgba(7,12,32,.75)}
 
 /* skills: embroidered patches */
-.patches{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.skills{max-width:1000px;margin:0 auto;border-top:1px solid rgba(216,180,122,.3)}
+.skrow{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;padding:26px 6px;border-bottom:1px solid rgba(216,180,122,.3);transition:background .4s}
+.skrow:hover{background:rgba(216,180,122,.05)}
+.skh{display:grid;grid-template-columns:auto 1fr auto;column-gap:14px;align-items:baseline}
+.skn{font-family:var(--mono);font-size:12px;color:#D8B47A;letter-spacing:.08em}
+.skh h3{font-family:var(--serif);font-style:italic;font-weight:600;font-size:26px;line-height:1.1}
+.skh .ar{grid-column:2;font-size:17px;color:rgba(216,180,122,.85);margin-top:4px;text-align:left;direction:rtl;justify-self:start}
+.skc{grid-row:1;grid-column:3;font-family:var(--mono);font-size:11px;opacity:.55}
+.skl{list-style:none;display:flex;flex-wrap:wrap;gap:8px;align-content:center}
+.skl li{font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid rgba(216,180,122,.35);color:#EFE3C8;transition:background .25s,color .25s,border-color .25s}
+.skl li:hover{background:#D8B47A;color:#0A1330;border-color:#D8B47A}
+[data-theme=light] .skills,[data-theme=light] .skrow{border-color:rgba(120,85,40,.3)}
+[data-theme=light] .skl li{color:var(--ink);border-color:rgba(120,85,40,.35)}
+[data-theme=light] .skn,[data-theme=light] .skh .ar{color:#9C6B33}
+@media (max-width:760px){.skrow{grid-template-columns:1fr;gap:14px;padding:22px 4px}.skh h3{font-size:22px}}
+.patches{display:none}
 .patch{text-align:center}
 .patch .disc{width:min(100%,170px);aspect-ratio:1;margin:0 auto 16px;border-radius:50%;background:var(--cream);color:var(--ink);display:grid;place-items:center;position:relative;transition:transform .5s var(--ease);
   box-shadow:0 0 0 7px var(--c),0 0 0 9px var(--cream),0 16px 30px -12px rgba(0,0,0,.6)}
@@ -909,7 +929,7 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
 <section class="on-paper sec" id="skills">
   <div class="wrap">
     <div class="sh rv"><span class="ar">المهارات التقنية</span><h2>Technical Skills</h2><span class="orn"></span></div>
-    <div class="patches" id="patches"></div>
+    <div class="skills" id="patches"></div>
   </div>
 </section>
 <div class="divider" aria-hidden="true"><i></i></div>
@@ -1226,15 +1246,18 @@ const recommendations = [
 
 /* ================= ALBUMS (experience + research) ================= */
 const albumStyle = [
-  {c:'#2F6F6B', m:'star',    ac:'#E0A93F', maqam:'hijaz'},
-  {c:'#C8902F', m:'zig',     ac:'#1A1311', maqam:'ajam'},
-  {c:'#1F1A17', m:'crosses', ac:'#A3161C', maqam:'kurd'},
-  {c:'#9E3434', m:'rose',    ac:'#1A1311', maqam:'rast'},
-  {c:'#24345F', m:'rings',   ac:'#E0A93F', maqam:'nahawand'},
-  {c:'#5F6A2E', m:'cypress', ac:'#EFE3C8', maqam:'bayati'},
-  {c:'#7A1513', m:'hooks',   ac:'#E0A93F', maqam:'saba'},
-  {c:'#7D5226', m:'tree',    ac:'#1A1311', maqam:'sikah'},
+  {c:'#1E3A5F', m:'star', ac:'#D8B47A', maqam:'hijaz'},
+  {c:'#E9DCC0', m:'star', ac:'#8E1F26', maqam:'ajam', light:1},
+  {c:'#151515', m:'star', ac:'#D8B47A', maqam:'kurd'},
+  {c:'#6E1A20', m:'star', ac:'#E9DCC0', maqam:'rast'},
+  {c:'#24345F', m:'star', ac:'#D8B47A', maqam:'nahawand'},
+  {c:'#2E4A3E', m:'star', ac:'#D8B47A', maqam:'bayati'},
+  {c:'#8C1515', m:'star', ac:'#F1E3C2', maqam:'saba'},
+  {c:'#4A3020', m:'star', ac:'#D8B47A', maqam:'sikah'},
 ];
+/* Add your own logo files to assets/logos/ and list them here, e.g. google:'google.svg' */
+const LOGOS = {};
+const logoSlug = {"Google":"google","Snap Inc. (Snapchat)":"snap","Uber":"uber","Kodely":"kodely","SMCCCD":"smcccd","Tessellations School":"tessellations","Stanford Intelligent Systems Laboratory":"stanford-sisl","Stanford Mineral-X":"stanford-mineralx"};
 const albums = [
   ...experiences.map(e=>({title:e.company, role:e.role, period:e.period, tracks:e.description, tags:e.tags, link:e.link, linkLabel:e.linkLabel, side:'Experience'})),
   ...research.map(r=>({title:r.org, role:r.role, period:r.period, tracks:r.description, tags:r.tags, pub:r.pub, github:r.github, side:'Research'})),
@@ -1260,9 +1283,10 @@ function tatreezCover(word, fg, ac){
   },'stitch');
 }
 
-albums.forEach(a=>a.art=tatreezCover(stitchWord[a.title]||'O','#EFE3C8',a.ac));
+
 const shortT = t => t.replace(' (Snapchat)','').replace('Stanford Intelligent Systems Laboratory','Stanford SISL');
-const coverHTML = a => `<span class="cover-art" style="--c:${a.c};--m:${a.art}"><span class="mot"></span><span class="no ar">${arNum(a.no)}</span><span class="ct"><small>Vol. ${a.no} · ${esc(a.side)}</small></span><span class="ed"></span></span>`;
+const coverName = t => t.replace(' (Snapchat)','').replace(' Inc.','').replace('Stanford Intelligent Systems Laboratory','Stanford SISL').replace(' School','');
+const coverHTML = a => `<span class="cover-art${a.light?' lt':''}${LOGOS[logoSlug[a.title]]?' has-logo':''}" style="--c:${a.c};--ac:${a.ac}">${LOGOS[logoSlug[a.title]]?`<img class="logo" alt="" src="assets/logos/${LOGOS[logoSlug[a.title]]}">`:''}<span class="nm">${esc(coverName(a.title))}</span><span class="ct"><small>Vol. ${a.no}</small><span class="no ar">${arNum(a.no)}</span></span><span class="ed"></span></span>`;
 
 $('#shelf').innerHTML = albums.map((a,i)=>`
   <button class="alb" style="--lc:${a.c}" data-i="${i}" aria-label="Play ${esc(a.title)}">
@@ -1458,7 +1482,7 @@ function load(i, autoplay=true){
     $('#label').style.setProperty('--lab',a.c);
     $('#label').innerHTML=`<span class="ring"></span><div><b>${esc(shortT(a.title))}</b><small>${esc(a.side)} · ${arNum(a.no)}</small></div>`;
     sl.innerHTML=coverHTML(a);
-    $('#lidVol').textContent=`Vol. ${a.no} · ${a.side}`;
+    $('#lidVol').textContent=`Vol. ${a.no}`;
     $('#lidTitle').textContent=a.title; $('#lidRole').textContent=`${a.role} · ${a.period}`;
     renderNotes(a);
     $('#songTitle').textContent=a.song.t; $('#spotLink').href='https://open.spotify.com/track/'+a.song.id;
@@ -1581,10 +1605,11 @@ $('#leadGrid').innerHTML = leadership.map((l,i)=>`
   </article>`).join('');
 
 const patchCols=['#A3161C','#24345F','#2F6F6B','#C8902F','#1A1311'], patchMot=['star','rose','hooks','rings','crosses'];
+const skillAr={'Languages':'اللغات','Frameworks':'الأطر','Developer Tools':'أدوات المطوّر','Libraries':'المكتبات','Databases':'قواعد البيانات'};
 $('#patches').innerHTML = skills.map((s,i)=>`
-  <div class="patch rv" style="--c:${patchCols[i]};transition-delay:${i*80}ms">
-    <div class="disc"><span class="m" style="--m:${motif(patchMot[i],patchCols[i],K,13)}"></span><b>${esc(s.title)}</b></div>
-    <div class="list">${s.skills.map(k=>`<span>${esc(k)}</span>`).join('')}</div>
+  <div class="skrow rv" style="transition-delay:${i*70}ms">
+    <div class="skh"><span class="skn">${String(i+1).padStart(2,'0')}</span><h3>${esc(s.title)}</h3><span class="ar">${skillAr[s.title]||''}</span></div>
+    <ul class="skl">${s.skills.map(k=>`<li>${esc(k)}</li>`).join('')}</ul>
   </div>`).join('');
 
 $('#tix').innerHTML = certifications.map((c,i)=>`
