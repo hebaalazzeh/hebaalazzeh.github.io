@@ -147,11 +147,12 @@ button{font:inherit;cursor:pointer;color:inherit}
 .tag1{margin-top:4%;font-family:var(--mono);font-size:clamp(9.5px,.9vw,11.5px);letter-spacing:.06em;text-transform:uppercase}
 .ch .big{font-family:var(--serif);font-weight:800;font-size:clamp(22px,2.6vw,34px);line-height:1.15;margin-bottom:10px}
 .ch .big.ar{font-family:var(--ar);font-weight:700;font-size:clamp(20px,2.2vw,28px)}
+.ch p,.ch .big{text-wrap:balance}
 .ch p{font-size:clamp(11.5px,1.1vw,13.5px)}
 .ch .kick{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
 .ch .pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:16px}
 .ch .chip{border-color:rgba(18,26,38,.4);background:rgba(255,255,255,.3);font-size:11px;padding:3px 9px}
-.osd{position:absolute;right:11%;top:9%;font-family:var(--mono);font-weight:500;font-size:clamp(14px,1.8vw,20px);color:#3df07a;text-shadow:0 0 6px rgba(61,240,122,.7);opacity:0;transition:opacity .3s}
+.osd{position:absolute;right:7%;top:5%;z-index:3;padding:2px 6px;border-radius:3px;background:rgba(10,20,40,.55);font-family:var(--mono);font-weight:500;font-size:clamp(11px,1.2vw,14px);color:#3df07a;text-shadow:0 0 6px rgba(61,240,122,.7);opacity:0;transition:opacity .3s}
 .osd.show{opacity:1}
 .static{position:absolute;inset:-20%;opacity:0;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:160px}
 .static.on{opacity:.9;animation:noise .12s steps(3) infinite}
@@ -508,7 +509,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .skl li:hover{background:#D8B47A;color:#0A1330;border-color:#D8B47A}
 [data-theme=light] .skills,[data-theme=light] .skrow{border-color:rgba(120,85,40,.3)}
 [data-theme=light] .skl li{color:var(--ink);border-color:rgba(120,85,40,.35)}
-[data-theme=light] .skn,[data-theme=light] .skh .ar{color:#9C6B33}
+[data-theme=light] .skn,[data-theme=light] .skh .ar{color:#7A4E1E}
 @media (max-width:760px){.skrow{grid-template-columns:1fr;gap:14px;padding:22px 4px}.skh h3{font-size:22px}}
 .patches{display:none}
 .patch{text-align:center}
@@ -638,6 +639,8 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
 [data-theme=light] .contact .big,[data-theme=light] .rug .sh{}
 [data-theme=light] .spot{background:rgba(250,244,230,.88);color:var(--ink);border-color:rgba(33,23,18,.15)}
 [data-theme=light] .spot-h span{color:var(--thread)}
+[data-theme=light] .spot-fb a{color:var(--thread)}
+[data-theme=light] .bar .logo b{color:var(--thread)}
 [data-theme=light] footer{background:#E7D8BA;color:var(--ink)}
 [data-theme=light] footer .ar{color:var(--thread)}
 [data-theme=light] .totop{background:var(--ink);color:var(--paper)}
@@ -770,7 +773,7 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
             <div class="ch" data-ch="3">
               <p class="kick">Now broadcasting</p>
               <p class="big">Class of Dec 2026</p>
-              <p class="ar" lang="ar" style="font-size:24px">دفعة ٢٠٢٦ · جامعة بيركلي</p>
+              <p class="ar" lang="ar" style="font-size:clamp(17px,2.2vw,24px)">دفعة ٢٠٢٦ · جامعة بيركلي</p>
               <p>prev @ Google, Uber, Snapchat · AI research @ Stanford</p>
             </div>
             <div class="ch" data-ch="4">
@@ -1676,7 +1679,8 @@ siftFx();
   const auto=()=>{ clearInterval(tvTimer); if(!reduce) tvTimer=setInterval(()=>tune((c+1)%chs.length),7000); };
   $('#dial').onclick=()=>{ tune((c+1)%chs.length); auto(); };
   $('#presets').innerHTML=chs.map((_,k)=>`<button aria-label="Channel ${k+1}">${k+1}</button>`).join('');
-  $('#presets').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; tune([...b.parentNode.children].indexOf(b)); auto(); });
+  $('#presets').addEventListener('pointerdown',e=>{ e.preventDefault(); const b=e.target.closest('button'); if(!b) return; tune([...b.parentNode.children].indexOf(b)); auto(); });
+  $('#presets').addEventListener('keydown',e=>{ if(e.key!=='Enter'&&e.key!==' ') return; const b=e.target.closest('button'); if(!b) return; e.preventDefault(); tune([...b.parentNode.children].indexOf(b)); auto(); });
   document.querySelector('#presets button').classList.add('on');
   osd.classList.add('show'); osdT=setTimeout(()=>osd.classList.remove('show'),1800); auto();
 }
@@ -1712,7 +1716,7 @@ $('#yr').textContent=new Date().getFullYear();
 {
   const tv=document.querySelector('.tv'), stage=document.querySelector('.tvstage');
   if(tv && !reduce && matchMedia('(pointer:fine)').matches){
-    stage.addEventListener('pointermove',e=>{ const r=stage.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    stage.addEventListener('pointermove',e=>{ if(e.target.closest('.panel,.screen a,.cta')) return; const r=stage.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
       tv.style.setProperty('--ry',(-14+x*16)+'deg'); tv.style.setProperty('--rx',(5-y*10)+'deg'); });
     stage.addEventListener('pointerleave',()=>{ tv.style.removeProperty('--ry'); tv.style.removeProperty('--rx'); });
   }
