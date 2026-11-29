@@ -170,11 +170,11 @@ button{font:inherit;cursor:pointer;color:inherit}
 .dial i::after{content:"";position:absolute;left:50%;top:7px;width:5px;height:20px;margin-left:-2.5px;border-radius:3px;background:var(--saffron)}
 .dial:hover{box-shadow:0 6px 12px rgba(0,0,0,.45),inset 0 2px 2px rgba(255,255,255,.15),0 0 0 3px rgba(216,180,122,.55)}
 .dlbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4b4335;margin-top:-6px}
-.guide{list-style:none;width:100%;max-width:340px;text-align:left}
+.guide{list-style:none;width:100%;max-width:520px;text-align:left;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(6,auto);column-gap:22px}
 .guide li{border-bottom:1px dashed rgba(18,26,38,.3)}
-.guide a{display:flex;gap:14px;padding:5px 2px;text-decoration:none;font-size:clamp(12px,1.25vw,15px)}
+.guide a{display:flex;gap:10px;padding:4px 2px;text-decoration:none;font-size:clamp(11px,1.1vw,14px);white-space:nowrap}
 .guide a:hover{background:rgba(255,255,255,.35)}
-.guide b{font-family:var(--mono);width:44px}
+.guide b{font-family:var(--mono);width:40px;flex:none}
 .tvlinks a{font-weight:600}
 .grille{width:100%;flex:1;min-height:70px;border-radius:8px;background:repeating-linear-gradient(0deg,#3a332c 0 3px,transparent 3px 7px);opacity:.7}
 .pled{width:9px;height:9px;border-radius:50%;background:#ff4a3a;box-shadow:0 0 8px #ff4a3a}
@@ -200,6 +200,9 @@ button{font:inherit;cursor:pointer;color:inherit}
   .bezel{padding:10px;border-radius:16px}
   .c1 h1 .arn{font-size:clamp(46px,14vw,70px)}
   .ch .big.ar{font-size:22px}
+  .guide{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none;max-width:260px}
+  .guide a{padding:2px;font-size:11.5px}
+  .ch[data-ch="3"]{padding-top:15%;justify-content:flex-start}
   .ch{padding:12% 9%}
 }
 
@@ -894,13 +897,7 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
             </div>
             <div class="ch" data-ch="3">
               <p class="kick">Tonight's programme</p>
-              <ul class="guide">
-                <li><a href="#listen"><b>8:00</b>The Listening Room</a></li>
-                <li><a href="#highlights"><b>8:30</b>Highlights</a></li>
-                <li><a href="#research"><b>9:00</b>Research &amp; Publications</a></li>
-                <li><a href="#projects"><b>9:30</b>Projects</a></li>
-                <li><a href="#commits"><b>10:00</b>Commit History</a></li>
-              </ul>
+              <ul class="guide"><li><a href="#listen"><b>7:00</b>The Listening Room</a></li><li><a href="#about"><b>7:20</b>About Me</a></li><li><a href="#highlights"><b>7:40</b>Highlights</a></li><li><a href="#education"><b>8:00</b>Education</a></li><li><a href="#research"><b>8:20</b>Research</a></li><li><a href="#projects"><b>8:40</b>Projects</a></li><li><a href="#leadership"><b>9:00</b>Leadership</a></li><li><a href="#skills"><b>9:20</b>Skills</a></li><li><a href="#certifications"><b>9:40</b>Certifications</a></li><li><a href="#recommendations"><b>10:00</b>Recommendations</a></li><li><a href="#contact"><b>10:20</b>Get in Touch</a></li></ul>
             </div>
             <div class="ch" data-ch="4">
               <p class="kick">Call in · اتصل بنا</p>
