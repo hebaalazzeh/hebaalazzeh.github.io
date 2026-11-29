@@ -1508,7 +1508,7 @@ new IntersectionObserver(es=>es.forEach(e=>{
 
 /* ================= OTHER SECTIONS ================= */
 $('#companyPills').innerHTML = companies.map(c=>`<span class="chip">${esc(c)}</span>`).join('');
-const tickItems = ["cs @ uc berkeley","prev @ google, uber, snapchat","ai research @ stanford","linkedIn next gen voices creator","colorstack","rtc","gwc","cal hacks ’26","ghc ’26","yc su ’26","graduating december 2026"];
+const tickItems = ["cs @ uc berkeley","prev @ google, uber, snapchat","ai research @ stanford","linkedIn next gen voices creator","colorstack","rtc","gwc","cal hacks ’26","ghc ’26","yc su ’26"];
 const tk = tickItems.map(t=>`<span>${esc(t)}</span><em>✦</em>`).join('');
 $('#ticker').innerHTML = tk + tk;
 const orgHTML = orgs.map(o=>`<span class="chip">${esc(o)}</span>`).join('');
@@ -1711,15 +1711,6 @@ $('#yr').textContent=new Date().getFullYear();
     document.querySelector('meta[name=theme-color]').content = t==='light'?'#F3E9D2':'#3A0F0E'; };
   apply(saved || (matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
   btn.onclick=()=>{ const t=html.dataset.theme==='light'?'dark':'light'; apply(t); try{ localStorage.setItem('theme',t); }catch(e){} };
-}
-/* TV follows the pointer a little */
-{
-  const tv=document.querySelector('.tv'), stage=document.querySelector('.tvstage');
-  if(tv && !reduce && matchMedia('(pointer:fine)').matches){
-    stage.addEventListener('pointermove',e=>{ if(e.target.closest('.panel,.screen a,.cta')) return; const r=stage.getBoundingClientRect(); const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
-      tv.style.setProperty('--ry',(-14+x*16)+'deg'); tv.style.setProperty('--rx',(5-y*10)+'deg'); });
-    stage.addEventListener('pointerleave',()=>{ tv.style.removeProperty('--ry'); tv.style.removeProperty('--rx'); });
-  }
 }
 }
 </script>
