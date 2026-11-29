@@ -71,7 +71,10 @@ button{font:inherit;cursor:pointer;color:inherit}
 .hero-rug .bt{top:0}.hero-rug .bb{bottom:0}
 .hero-rug .bl,.hero-rug .br{position:absolute;top:0;bottom:0;width:56px;background-image:var(--bandV);background-size:56px auto;background-repeat:repeat-y;z-index:1}
 .hero-rug .bl{left:0}.hero-rug .br{right:0}
-.hero-rug .inner{position:relative;margin:56px;padding:0;box-shadow:inset 0 0 0 7px #8E1F26,inset 0 0 0 9px #E6D2A3,inset 0 0 0 14px #0A1330,inset 0 0 0 15px #C49A4E}
+.hero-rug .inner{position:relative;z-index:1;margin:var(--rugB,64px);padding:0}
+.hrug{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
+.hero-rug{background:#0B2A25!important}
+.hero-rug::before{display:none!important}
 .hero-rug::before{background:linear-gradient(rgba(6,12,32,.22),rgba(6,12,32,.22)),radial-gradient(ellipse at 50% 45%,rgba(255,220,160,.10),transparent 60%),radial-gradient(ellipse at center,transparent 50%,rgba(4,8,22,.55) 100%) !important}
 .hero-rug::after{display:none}
 .hero-rug{background-color:#13204A;background-size:280px 280px;box-shadow:0 0 0 6px #0A1330}
@@ -792,7 +795,7 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
 @media (max-width:860px){
   .wrap{padding:0 18px}
   .sec{padding:72px 0}
-  .hero .inner{padding:40px 0 60px;margin:34px 30px}
+  .hero .inner{padding:40px 0 60px;margin:var(--rugB,34px)}
   .hero-rug .bt,.hero-rug .bb{height:34px;background-size:auto 34px}
   .hero-rug .bl,.hero-rug .br{width:30px;background-size:30px auto}
   .side{min-height:360px}
@@ -873,11 +876,8 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
 <!-- ============ HERO ============ -->
 <div class="fringe top" aria-hidden="true"></div>
 <section class="rug hero hero-rug">
-  <div class="bt"></div><div class="bb"></div><div class="bl"></div><div class="br"></div>
-  <div class="inner"><span class="sp tl"></span><span class="sp tr"></span><span class="sp bl"></span><span class="sp br"></span>
-  <span class="moon" aria-hidden="true"></span>
-  <div class="wrap tvstage">
-    <span class="medal" aria-hidden="true"></span>
+    <div class="inner">
+    <div class="wrap tvstage">
     <div class="tvwrap">
       <div class="tv">
         <div class="bezel">
@@ -1898,6 +1898,72 @@ siftFx();
   arm.addEventListener('keydown',e=>{ const k=e.key; if(!['ArrowLeft','ArrowRight','Enter',' '].includes(k)) return; e.preventDefault();
     if(k==='Enter'||k===' '){ $('#playBtn').click(); return; }
     if(!playing) return; seek(Math.min(1,Math.max(0,progress()+(k==='ArrowLeft'?.05:-.05)))); });
+}
+
+/* ================= Header carpet: one composed rug, drawn to fit ================= */
+{
+  const C={edge:'#0B2A25',field:'#0E3B34',field2:'#12463E',cream:'#EAD9B4',cream2:'#F3E7CC',terra:'#B97A4E',terra2:'#9C6239',red:'#8E1F26',red2:'#A8323A',rose:'#C9858A',blue:'#7FA5A6',navy:'#1E2A48',gold:'#C9A15A',sage:'#5E8A74'};
+  const host=document.querySelector('.hero-rug'); const svgNS='http://www.w3.org/2000/svg';
+  const el=document.createElementNS(svgNS,'svg'); el.setAttribute('class','hrug'); el.setAttribute('aria-hidden','true'); host.prepend(el);
+  const flower=(x,y,r,p,c1,c2,rot=0)=>{ let s=`<g transform="translate(${x} ${y}) rotate(${rot})">`; for(let i=0;i<p;i++) s+=`<ellipse cy="${-r*.55}" rx="${r*.3}" ry="${r*.5}" fill="${c1}" transform="rotate(${i*360/p})"/>`; return s+`<circle r="${r*.3}" fill="${c2}"/></g>`; };
+  const leaf=(x,y,s,rot,c)=>`<path transform="translate(${x} ${y}) rotate(${rot})" d="M0 0Q${s*.5} ${-s*.36} ${s} 0Q${s*.5} ${s*.36} 0 0Z" fill="${c}"/>`;
+  const palm=(x,y,s,rot,c1,c2,c3)=>{ const t=k=>`M0 ${-s*k}C${s*.7*k} ${-s*.45*k} ${s*.6*k} ${s*.5*k} 0 ${s*.62*k}C${-s*.6*k} ${s*.5*k} ${-s*.7*k} ${-s*.45*k} 0 ${-s*k}Z`;
+    return `<g transform="translate(${x} ${y}) rotate(${rot})"><path d="${t(1)}" fill="${c1}"/><path d="${t(.7)}" fill="${c2}"/><path d="${t(.4)}" fill="${c3}"/><circle cy="${-s*.1}" r="${s*.1}" fill="${c2}"/></g>`; };
+  const lobed=(rx,ry,n,amp,cx=0,cy=0)=>{ let d=''; const N=n*16; for(let i=0;i<=N;i++){ const a=i/N*2*Math.PI, k=1+amp*Math.pow(Math.abs(Math.cos(a*n/2)),.6); d+=(i?'L':'M')+(cx+Math.sin(a)*rx*k).toFixed(1)+' '+(cy-Math.cos(a)*ry*k).toFixed(1); } return d+'Z'; };
+  function draw(){
+    const W=host.clientWidth, H=host.clientHeight; if(!W||!H) return;
+    const B=Math.round(Math.max(30,Math.min(84,Math.min(W,H)*.085))), e=Math.max(3,B*.05), t=B*.17, m=B-2*t-2*e-4;
+    const fx=B, fy=B, fw=W-2*B, fh=H-2*B;
+    let d=`<defs>
+<pattern id="fld" width="96" height="96" patternUnits="userSpaceOnUse"><rect width="96" height="96" fill="${C.field}"/>
+ <path d="M0 30C20 10 34 52 52 34S78 6 96 30M0 78C18 62 40 92 58 76S82 58 96 78M30 0C12 20 46 34 34 52S10 78 30 96M78 0C62 18 90 36 76 54S60 80 78 96" fill="none" stroke="${C.red2}" stroke-width=".9" stroke-opacity=".7"/>
+ ${leaf(18,22,10,-35,C.sage)}${leaf(66,40,10,150,C.sage)}${leaf(46,84,8,40,C.blue)}${leaf(86,62,8,-110,C.blue)}${leaf(8,62,8,70,C.sage)}
+ ${flower(52,34,8,6,C.rose,C.cream)}${flower(30,96,6,5,C.cream,C.red)}${flower(30,0,6,5,C.cream,C.red)}${flower(78,76,7,8,C.blue,C.red2)}${flower(14,46,5,5,C.cream2,C.red)}${palm(84,16,7,30,C.navy,C.rose,C.red)}${palm(56,60,6,-150,C.terra,C.cream,C.red)}
+ <circle cx="36" cy="66" r="1.6" fill="${C.cream}"/><circle cx="70" cy="22" r="1.4" fill="${C.rose}"/><circle cx="6" cy="10" r="1.3" fill="${C.gold}"/><circle cx="90" cy="90" r="1.3" fill="${C.gold}"/></pattern>
+<pattern id="spf" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="${C.red}"/>
+ <path d="M0 20C10 10 20 30 40 20" fill="none" stroke="${C.red2}" stroke-width="1.2"/>${flower(20,20,5,5,C.rose,C.cream2)}${leaf(6,30,6,-20,C.sage)}${leaf(32,8,6,160,C.blue)}</pattern>
+<pattern id="mb" x="${e+2+t}" y="${e+2+t}" width="${m*2}" height="${m*2}" patternUnits="userSpaceOnUse"><rect width="${m*2}" height="${m*2}" fill="${C.cream}"/>
+ <path d="M0 ${m*.5}C${m*.5} ${m*.1} ${m*.5} ${m*.9} ${m} ${m*.5}S${m*1.5} ${m*.1} ${m*2} ${m*.5}M0 ${m*1.5}C${m*.5} ${m*1.1} ${m*.5} ${m*1.9} ${m} ${m*1.5}S${m*1.5} ${m*1.1} ${m*2} ${m*1.5}M${m*.5} 0C${m*.1} ${m*.5} ${m*.9} ${m*.5} ${m*.5} ${m}S${m*.1} ${m*1.5} ${m*.5} ${m*2}M${m*1.5} 0C${m*1.1} ${m*.5} ${m*1.9} ${m*.5} ${m*1.5} ${m}S${m*1.1} ${m*1.5} ${m*1.5} ${m*2}" fill="none" stroke="${C.terra}" stroke-width="${m*.025}" stroke-opacity=".8"/>
+ ${palm(m*.5,m*.5,m*.4,45,C.navy,C.rose,C.red)}${palm(m*1.5,m*1.5,m*.4,-135,C.navy,C.rose,C.red)}
+ ${flower(m*1.5,m*.5,m*.3,8,C.red,C.cream2)}${flower(m*1.5,m*.5,m*.13,6,C.blue,C.navy)}${flower(m*.5,m*1.5,m*.3,8,C.terra2,C.cream2)}${flower(m*.5,m*1.5,m*.13,6,C.rose,C.red)}
+ ${leaf(m*.06,m*.06,m*.16,45,C.sage)}${leaf(m*1.06,m*1.06,m*.16,45,C.sage)}</pattern>
+<pattern id="gd" x="${e}" y="${e}" width="${t*1.6}" height="${t*1.6}" patternUnits="userSpaceOnUse"><rect width="${t*1.6}" height="${t*1.6}" fill="${C.terra}"/>
+ ${flower(t*.8,t*.8,t*.4,4,C.cream2,C.red,45)}</pattern>
+<radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+</defs>`;
+    d+=`<rect width="${W}" height="${H}" fill="${C.edge}"/>`;
+    const frame=(o,w,fill)=>`<path fill-rule="evenodd" fill="${fill}" d="M${o} ${o}H${W-o}V${H-o}H${o}ZM${o+w} ${o+w}V${H-o-w}H${W-o-w}V${o+w}Z"/>`;
+    d+=frame(e,t,'url(#gd)');
+    d+=frame(e+t,2,C.navy);
+    d+=frame(e+t+2,m,'url(#mb)');
+    d+=frame(e+t+2+m,t,'url(#gd)');
+    d+=frame(B-2,2,C.cream);
+    for(const [x,y] of [[e+t+2+m/2,e+t+2+m/2],[W-(e+t+2+m/2),e+t+2+m/2],[e+t+2+m/2,H-(e+t+2+m/2)],[W-(e+t+2+m/2),H-(e+t+2+m/2)]])
+      d+=`<rect x="${x-m/2}" y="${y-m/2}" width="${m}" height="${m}" fill="${C.cream}"/>`+flower(x,y,m*.42,8,C.red,C.navy)+flower(x,y,m*.2,6,C.cream2,C.gold);
+    /* field */
+    d+=`<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" fill="url(#fld)"/>`;
+    /* crimson corner spandrels */
+    const S=Math.min(fw,fh)*.27;
+    const sp=`M0 0H${S*1.25}C${S*1.1} ${S*.18} ${S*.92} ${S*.2} ${S*.78} ${S*.3}C${S*.6} ${S*.42} ${S*.62} ${S*.6} ${S*.44} ${S*.66}C${S*.3} ${S*.72} ${S*.22} ${S*.9} ${S*.12} ${S*1.05}C${S*.06} ${S*1.15} 0 ${S*1.2} 0 ${S*1.25}Z`;
+    for(const [tx,ty,sx,sy] of [[fx,fy,1,1],[fx+fw,fy,-1,1],[fx,fy+fh,1,-1],[fx+fw,fy+fh,-1,-1]])
+      d+=`<g transform="translate(${tx} ${ty}) scale(${sx} ${sy})"><path d="${sp}" fill="url(#spf)" stroke="${C.cream}" stroke-width="2"/><path d="${sp}" fill="none" stroke="${C.red}" stroke-width="5" stroke-opacity=".6" transform="translate(4 4) scale(.96)"/>${palm(S*.32,S*.32,S*.13,135,C.cream,C.navy,C.rose)}</g>`;
+    /* medallion + pendants */
+    const cx=W/2, cy=H/2, ry=Math.min((fh/2-14)/1.42, fw*.36), rx=Math.min(fw*.3, ry*.95);
+    d+=`<path d="M${cx} ${cy-ry*1.42}C${cx+rx*.16} ${cy-ry*1.3} ${cx+rx*.14} ${cy-ry*1.12} ${cx} ${cy-ry*1.02}C${cx-rx*.14} ${cy-ry*1.12} ${cx-rx*.16} ${cy-ry*1.3} ${cx} ${cy-ry*1.42}Z" fill="${C.cream}" stroke="${C.red}" stroke-width="2"/>`;
+    d+=`<path d="M${cx} ${cy+ry*1.42}C${cx+rx*.16} ${cy+ry*1.3} ${cx+rx*.14} ${cy+ry*1.12} ${cx} ${cy+ry*1.02}C${cx-rx*.14} ${cy+ry*1.12} ${cx-rx*.16} ${cy+ry*1.3} ${cx} ${cy+ry*1.42}Z" fill="${C.cream}" stroke="${C.red}" stroke-width="2"/>`;
+    d+=palm(cx,cy-ry*1.22,rx*.09,0,C.navy,C.rose,C.red)+palm(cx,cy+ry*1.22,rx*.09,180,C.navy,C.rose,C.red);
+    d+=`<path d="${lobed(rx,ry,16,.06,cx,cy)}" fill="${C.cream}" stroke="${C.red}" stroke-width="3"/>`;
+    d+=`<path d="${lobed(rx*.94,ry*.94,16,.06,cx,cy)}" fill="none" stroke="${C.terra}" stroke-width="1.2"/>`;
+    for(let i=0;i<16;i++){ const a=i/16*2*Math.PI; d+=palm(cx+Math.sin(a)*rx*.78,cy-Math.cos(a)*ry*.78,Math.min(rx,ry)*.08,i*22.5,i%2?C.red:C.navy,C.rose,C.cream2); }
+    for(let i=0;i<16;i++){ const a=(i+.5)/16*2*Math.PI; d+=leaf(cx+Math.sin(a)*rx*.62,cy-Math.cos(a)*ry*.62,Math.min(rx,ry)*.12,i*22.5-90+11,C.sage); }
+    d+=`<path d="${lobed(rx*.46,ry*.46,8,.12,cx,cy)}" fill="${C.field2}" stroke="${C.red}" stroke-width="2"/>`;
+    let star=''; for(let i=0;i<16;i++){ const a=i/16*2*Math.PI, r=(i%2?.18:.32)*Math.min(rx,ry); star+=(i?'L':'M')+(cx+Math.sin(a)*r).toFixed(1)+' '+(cy-Math.cos(a)*r).toFixed(1); }
+    d+=`<path d="${star}Z" fill="${C.red}" stroke="${C.cream}" stroke-width="1.5"/>`+flower(cx,cy,Math.min(rx,ry)*.13,8,C.cream2,C.navy);
+    d+=`<rect width="${W}" height="${H}" fill="url(#vig)"/>`;
+    el.setAttribute('viewBox',`0 0 ${W} ${H}`); el.innerHTML=d;
+    host.style.setProperty('--rugB',B+'px');
+  }
+  draw(); let rt; new ResizeObserver(()=>{ clearTimeout(rt); rt=setTimeout(draw,120); }).observe(host);
 }
 
 /* GitHub contribution grid (live data on the published site) */
