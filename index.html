@@ -279,9 +279,16 @@ button{font:inherit;cursor:pointer;color:inherit}
 .label::before{content:"";position:absolute;width:7%;height:7%;border-radius:50%;background:#d8cfc0;left:46.5%;top:46.5%;box-shadow:0 0 0 2px #0d0b0a}
 .label .ring{position:absolute;inset:8%;border-radius:50%;border:1px dashed rgba(255,255,255,.35)}
 .arm{position:absolute;right:11%;top:9%;width:7%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#d8d0c2 30%,#8d857a 32%,#4a4540 70%);box-shadow:0 2px 6px rgba(0,0,0,.6);z-index:3}
-.arm .rod{position:absolute;left:50%;top:50%;width:6px;height:880%;margin-left:-3px;background:linear-gradient(90deg,#9a958d,#e9e4da,#8a857d);border-radius:3px;transform-origin:50% 0;rotate:4deg;transition:rotate 1.1s var(--ease);box-shadow:2px 3px 6px rgba(0,0,0,.5)}
+.arm .rod{position:absolute;left:50%;top:50%;width:6px;height:840%;margin-left:-3px;background:linear-gradient(90deg,#9a958d,#e9e4da,#8a857d);border-radius:3px;transform-origin:50% 0;rotate:4deg;box-shadow:2px 3px 6px rgba(0,0,0,.5)}
+.arm{cursor:grab;touch-action:none;outline:none}
+.arm:focus-visible{box-shadow:0 0 0 3px var(--accent)}
+.player.cueing .arm{cursor:grabbing}
+.arm .rod::before{content:"";position:absolute;inset:-6px -16px -22px}
+.arm:hover .rod::after,.player.cueing .rod::after{box-shadow:0 0 0 2px var(--accent),0 0 14px rgba(216,180,122,.6)}
+.player[data-zone=next] .label{box-shadow:inset 0 0 0 3px var(--accent),0 0 18px rgba(216,180,122,.5)}
+.player[data-zone=play] .vinyl{box-shadow:0 0 0 2px rgba(216,180,122,.35)}
+.player.cueing .arm .rod{animation:none}
 .arm .rod::after{content:"";position:absolute;left:-7px;bottom:-12px;width:20px;height:26px;background:linear-gradient(#2c2724,#4c4540);border-radius:3px;transform:rotate(-22deg)}
-.player.playing .arm .rod{rotate:27deg}
 .knobs{position:absolute;right:5%;bottom:7%;display:flex;flex-direction:column;gap:12px;align-items:center;z-index:4}
 .knob{width:46px;height:46px;border-radius:50%;border:none;background:radial-gradient(circle at 35% 30%,#efe6d4,#b6aa94 60%,#7c725f);box-shadow:0 3px 8px rgba(0,0,0,.6),inset 0 -2px 4px rgba(0,0,0,.25);display:grid;place-items:center;color:var(--ink);transition:transform .2s}
 .knob:hover{transform:scale(1.06)}
@@ -306,6 +313,24 @@ button{font:inherit;cursor:pointer;color:inherit}
 @keyframes nudge{50%{box-shadow:0 0 0 3px rgba(216,180,122,.6)}}
 .alb .cover-art .ct small{display:none}
 .alb .cover-art .ct{justify-content:flex-end}
+.secret{background:none;border:0;padding:0;font:inherit;font-size:18px;color:var(--accent);cursor:pointer;line-height:1.2}
+.secret:focus-visible{outline:1px dashed var(--accent);outline-offset:4px}
+.secret.found{animation:glint 1.2s ease}
+@keyframes glint{30%{text-shadow:0 0 12px var(--accent),0 0 2px var(--accent)}}
+.drawer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.drawer>.drawer-in{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s .6s}
+.drawer.open>.drawer-in{visibility:visible;transition:none}
+.drawer.open{grid-template-rows:1fr}
+.dhead{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);text-align:center;margin:8px 0 2px}
+.ad{background:repeating-conic-gradient(from 0deg at 50% 120%,rgba(255,255,255,.18) 0 8deg,transparent 8deg 16deg)}
+.adtag{font-family:var(--mono);font-size:clamp(9.5px,1vw,12px);letter-spacing:.14em;text-transform:uppercase;background:#16202e;color:#C9E0F5;padding:3px 10px;border-radius:3px;margin-bottom:10px}
+.adh{font-family:var(--serif);font-weight:900;font-style:italic;font-size:clamp(24px,3.2vw,40px)!important;line-height:1;letter-spacing:.02em;animation:adpulse 1.4s ease-in-out infinite}
+@keyframes adpulse{50%{transform:scale(1.04)}}
+.ads{font-weight:600;margin-top:6px}
+.adhint{margin-top:12px;max-width:34ch;font-size:clamp(11.5px,1.2vw,14px)!important;line-height:1.45}
+.adhint b{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.adstar{margin-top:10px;font-family:var(--mono);font-size:clamp(9.5px,1vw,11.5px);letter-spacing:.1em;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.25}}
 .find{display:flex;align-items:center;gap:6px;margin:4px 2px 8px;padding:4px 4px 4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
 .find input{flex:1;min-width:0;border:0;background:none;color:var(--text);font:inherit;font-size:16px;padding:6px 0;outline:none}
 .find input::placeholder{color:var(--muted)}
@@ -795,7 +820,10 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
   .side{grid-template-columns:1fr}
   .stamp{display:none}
   .bar .logo span{display:none}
-  .knob{width:38px;height:38px}.knob.sm{width:30px;height:30px}
+  .knob{width:34px;height:34px}.knob.sm{width:28px;height:28px}
+  .player .arm{right:19%}
+  .player .arm .rod{height:700%}
+  .knobs{right:2.5%}
   .knobs{gap:8px}
   .lid .meta b{font-size:17px}
   .lid .meta span,.lid .meta .vol{display:none}
@@ -879,6 +907,13 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
               <p class="big" style="font-size:clamp(18px,2.2vw,28px)">alazzehheba@gmail.com</p>
               <p class="tvlinks"><a href="https://www.linkedin.com/in/heba-alazzeh/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/hebaalazzeh" target="_blank" rel="noopener">GitHub</a> · <a href="https://x.com/alazzehheba" target="_blank" rel="noopener">X</a></p>
             </div>
+            <div class="ch ad" data-ch="5">
+              <span class="adtag">Commercial break · إعلان</span>
+              <p class="adh">THE REQUEST LINE</p>
+              <p class="ads">Spin any song in the world!</p>
+              <p class="adhint">Psst… the crate in the listening room hides a secret drawer. Tap <b>the box</b> written in Arabic to open it.</p>
+              <span class="adstar" aria-hidden="true">✦ Limited time only ✦</span>
+            </div>
             <div class="osd" id="osd">CH 01</div>
             <div class="static" id="static"></div><div class="scan"></div><div class="crt"></div>
           </div>
@@ -907,12 +942,15 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
 <!-- ============ LISTENING ROOM ============ -->
 <section class="rug sec" id="listen">
   <div class="wrap">
-    <div class="sh rv"><span class="ar">غرفة الاستماع</span><h2>The Listening Room</h2><p>Every record is a chapter of my experience. Pick a record from the crate and drop the needle. Each one plays a different classic, so turn your sound on 🔊.</p><span class="orn"></span></div>
+    <div class="sh rv"><span class="ar">غرفة الاستماع</span><h2>The Listening Room</h2><p>Every record is a chapter of my experience. Pick a record from the crate, then drag the needle: further in skips ahead, onto the label plays the next record, off the record stops. Each one plays a different classic, so turn your sound on 🔊.</p><span class="orn"></span></div>
     <div class="room">
       <aside class="crate rv" aria-label="Record crate">
-        <div class="ttl"><b>The crate</b><span class="ar">الصندوق</span></div>
+        <div class="ttl"><b>The crate</b><button type="button" class="ar secret" id="secretBox" aria-expanded="false" aria-controls="drawer">الصندوق</button></div>
+        <div class="drawer" id="drawer" inert><div class="drawer-in">
+          <p class="dhead">✦ Secret request line ✦</p>
         <form class="find" id="findForm" role="search"><input id="findIn" type="search" placeholder="Find any record…" aria-label="Search for a song" autocomplete="off"><button aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg></button></form>
         <div class="find-res" id="findRes" aria-live="polite"></div>
+        </div></div>
         <div class="shelf" id="shelf"></div>
       </aside>
       <div class="player rv" id="player">
@@ -921,7 +959,7 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
         <div class="hinge"></div>
         <div class="base"><div class="deck">
           <div class="platter"><div class="vinyl" id="vinyl" role="button" tabindex="0" aria-label="Play or pause"><div class="spin"><div class="label" id="label"></div><span class="mark"></span></div><span class="sheen"></span></div></div>
-          <div class="arm" aria-hidden="true"><div class="rod"></div></div>
+          <div class="arm" role="slider" tabindex="0" aria-label="Tonearm: drag onto the record to play or skip ahead, onto the label for the next record, off the record to stop" title="Drag the needle"><div class="rod"></div></div>
           <div class="knobs">
             <button class="knob" id="playBtn" aria-label="Play"></button>
             <button class="knob sm" id="nextBtn" aria-label="Next record"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 5l10 7-10 7zM16 5h3v14h-3z"/></svg></button>
@@ -1494,12 +1532,13 @@ const SONGS=[
   {t:'Fly Me To The Moon', a:'Frank Sinatra', id:'6LidQrb80sf7ADEoC30ajH'},
 ];
 albums.forEach((a,i)=>a.song=SONGS[i%SONGS.length]);
-let spot=null, spotState='loading', spotPaused=true, spotCur=null;
+let spot=null, spotState='loading', spotPaused=true, spotCur=null, spotPos=0, spotDur=0, spotAt=0;
 window.onSpotifyIframeApiReady = (API) => {
   try{
     API.createController(document.getElementById('spotEmbed'), {uri:'spotify:track:'+albums[Math.max(cur,0)].song.id, width:'100%', height:80}, ctl => {
       spot=ctl; spotState='ready'; spotCur=albums[Math.max(cur,0)].song.id; document.getElementById('spot').classList.add('ready');
       ctl.addListener('playback_update', e => {
+        if(e&&e.data){ spotPos=e.data.position||0; spotDur=e.data.duration||0; spotAt=performance.now(); }
         const p=!!(e&&e.data&&e.data.isPaused); spotPaused=p;
         if(!p && !(playing&&audioOn)) setPlaying(true,true,true);
         if(p && playing && audioOn && !swapping && e.data.position>0) setPlaying(false,true,true);
@@ -1522,6 +1561,9 @@ function songOn(a){
 function songOff(){ if(spot && spotState==='ready' && !spotPaused) spot.pause(); }
 
 /* ================= PLAYER UI ================= */
+{ const sb=$('#secretBox'), dr=$('#drawer');
+  sb.addEventListener('click',()=>{ const o=!dr.classList.contains('open'); dr.classList.toggle('open',o); dr.inert=!o; sb.setAttribute('aria-expanded',o);
+    sb.classList.remove('found'); void sb.offsetWidth; sb.classList.add('found'); if(o) setTimeout(()=>$('#findIn').focus({preventScroll:true}),400); }); }
 /* ===== Find any record: iTunes Search (30-second previews), works on the live site ===== */
 let guest=null; const gAudio=new Audio(); gAudio.preload='none';
 gAudio.addEventListener('ended',()=>{ if(guest) setPlaying(false); });
@@ -1547,7 +1589,7 @@ function loadGuest(r){
   if(swapping) return; swapping=true; $('#hint').classList.add('gone'); setPlaying(false);
   const v=$('#vinyl'), sl=$('#lidSleeve'); v.classList.add('out'); sl.classList.add('swap');
   setTimeout(()=>{
-    guest=r; const art=(r.artworkUrl100||'').replace('100x100','600x600');
+    guest=r; window.armReset&&armReset(); const art=(r.artworkUrl100||'').replace('100x100','600x600');
     $('#label').style.setProperty('--lab','#13204A');
     $('#label').innerHTML=`<span class="ring"></span><img class="lart" src="${esc(art)}" alt="">`;
     sl.innerHTML=`<span class="cover-art has-logo" style="--c:#13204A;--ac:#D8B47A"><img class="gart" src="${esc(art)}" alt=""></span>`;
@@ -1614,7 +1656,7 @@ function load(i, autoplay=true){
   const v=$('#vinyl'), sl=$('#lidSleeve');
   if(!first){ v.classList.add('out'); sl.classList.add('swap'); }
   setTimeout(()=>{
-    cur=i; guest=null; gAudio.pause(); $('#spot').classList.remove('guest');
+    cur=i; guest=null; window.armReset&&armReset(); gAudio.pause(); $('#spot').classList.remove('guest');
     $('#label').style.setProperty('--lab',a.c);
     $('#label').innerHTML=`<span class="ring"></span><div><b>${esc(shortT(a.title))}</b><small>${esc(a.side)} · ${arNum(a.no)}</small></div>`;
     sl.innerHTML=coverHTML(a);
@@ -1808,6 +1850,57 @@ siftFx();
   $('#dial').addEventListener('pointerdown',e=>{ e.preventDefault(); tune((c+1)%chs.length); auto(); });
   $('#dial').addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); tune((c+1)%chs.length); auto(); } });
   osd.classList.add('show'); osdT=setTimeout(()=>osd.classList.remove('show'),1800); auto();
+}
+
+/* ================= Interactive tonearm ================= */
+{
+  const arm=document.querySelector('.player .arm'), rod=arm.querySelector('.rod'), vinylEl=$('#vinyl');
+  const REST=4, LABEL_R=.36;
+  let angle=REST, dragging=false, vt={pos:0,at:0}, VDUR=180;
+  window.armReset=()=>{ vt={pos:0,at:performance.now()}; };
+  const setAngle=a=>{ angle=a; rod.style.rotate=a+'deg'; };
+  const geom=()=>{ const ar=arm.getBoundingClientRect(), vr=vinylEl.getBoundingClientRect();
+    return {px:ar.left+ar.width/2, py:ar.top+ar.height/2, L:rod.offsetHeight+6, vx:vr.left+vr.width/2, vy:vr.top+vr.height/2, R:vr.width/2}; };
+  const rAt=(a,g)=>{ const t=a*Math.PI/180, tx=g.px-Math.sin(t)*g.L, ty=g.py+Math.cos(t)*g.L; return Math.hypot(tx-g.vx,ty-g.vy)/g.R; };
+  /* how far in can the needle reach on this screen? the "next record" zone starts just before that */
+  const reach=g=>{ let best=REST, br=9; for(let a=REST;a<=80;a+=.5){ const r=rAt(a,g); if(r<br){br=r;best=a;} } return {aMax:best, nextR:Math.max(LABEL_R+.02, br+.08)}; };
+  const fracToAngle=f=>{ const g=geom(), z=reach(g), target=.97-f*(.97-z.nextR-.04); let lo=REST, hi=z.aMax;
+    for(let k=0;k<30;k++){ const m=(lo+hi)/2; if(rAt(m,g)>target) lo=m; else hi=m; } return (lo+hi)/2; };
+  const angleToFrac=a=>{ const g=geom(), z=reach(g), r=rAt(a,g); return {r, next:r<z.nextR, f:Math.min(1,Math.max(0,(.97-r)/(.97-z.nextR-.04)))}; };
+  /* where are we in the song? */
+  const progress=()=>{
+    if(guest && gAudio.duration) return gAudio.currentTime/gAudio.duration;
+    if(!guest && spotState==='ready' && spotDur>0 && audioOn) return Math.min(1,(spotPos+(spotPaused?0:performance.now()-spotAt))/spotDur);
+    const p=vt.pos+(playing?(performance.now()-vt.at)/1000:0); return Math.min(1,p/VDUR);
+  };
+  const seek=f=>{
+    if(guest && gAudio.duration){ gAudio.currentTime=f*gAudio.duration; return; }
+    if(!guest && spotState==='ready' && spotDur>0 && audioOn){ try{ spot.seek(f*spotDur/1000); spotPos=f*spotDur; spotAt=performance.now(); }catch(e){} return; }
+    vt={pos:f*VDUR,at:performance.now()};
+  };
+  const freeze=()=>{ vt={pos:progress()*VDUR,at:performance.now()}; };
+  (function loop(){
+    if(!dragging){ const want = playing ? fracToAngle(progress()) : REST;
+      if(Math.abs(want-angle)>.05) setAngle(angle+(want-angle)*(playing?.25:.12)); }
+    if(playing && progress()>=.999 && !guest && !(spotState==='ready'&&audioOn)) $('#nextBtn').click();
+    requestAnimationFrame(loop);
+  })();
+  const angleFromPointer=e=>{ const g=geom(); return Math.max(0,Math.min(reach(g).aMax,Math.atan2(-(e.clientX-g.px), e.clientY-g.py)*180/Math.PI)); };
+  arm.addEventListener('pointerdown',e=>{ e.preventDefault(); dragging=true; arm.setPointerCapture(e.pointerId); player.classList.add('cueing'); $('#hint').classList.add('gone'); freeze(); });
+  arm.addEventListener('pointermove',e=>{ if(!dragging) return; setAngle(angleFromPointer(e));
+    const {r,f,next}=angleToFrac(angle); player.dataset.zone = r>1.02?'lift':next?'next':'play'; $('#ledTxt').textContent = r>1.02?'Lift to stop':next?'Next record':'Cue '+Math.round(f*100)+'%'; });
+  const drop=e=>{ if(!dragging) return; dragging=false; player.classList.remove('cueing'); delete player.dataset.zone;
+    const {r,f,next}=angleToFrac(angle);
+    if(r>1.02){ if(playing){ userPaused=true; setPlaying(false); } $('#ledTxt').textContent='33⅓ rpm'; return; }
+    if(next){ $('#nextBtn').click(); return; }
+    if(cur<0 && !guest){ load(0); return; }
+    if(!playing){ userPaused=false; setPlaying(true,true); setTimeout(()=>seek(f), 700); } else seek(f);
+    setPlaying(true, true, true); $('#ledTxt').textContent='Now playing';
+  };
+  arm.addEventListener('pointerup',drop); arm.addEventListener('pointercancel',drop);
+  arm.addEventListener('keydown',e=>{ const k=e.key; if(!['ArrowLeft','ArrowRight','Enter',' '].includes(k)) return; e.preventDefault();
+    if(k==='Enter'||k===' '){ $('#playBtn').click(); return; }
+    if(!playing) return; seek(Math.min(1,Math.max(0,progress()+(k==='ArrowLeft'?.05:-.05)))); });
 }
 
 /* GitHub contribution grid (live data on the published site) */
