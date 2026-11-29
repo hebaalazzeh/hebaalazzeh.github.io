@@ -45,7 +45,9 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 /* ---------- the rug ---------- */
 .rug{position:relative;background-color:#0B1430;background-image:var(--field);background-size:320px 320px}
-.rug.sec{background-image:var(--bandV),var(--bandV),var(--field);background-position:left top,right top,center top;background-repeat:repeat-y,repeat-y,repeat;background-size:40px auto,40px auto,320px 320px}
+.rug.sec{background:#0A1330 !important;background-image:none !important}
+.rug.sec::before,.rug.sec::after,.on-paper::before,.on-paper::after{display:none}
+.xx{background-image:var(--bandV),var(--bandV),var(--field);background-position:left top,right top,center top;background-repeat:repeat-y,repeat-y,repeat;background-size:40px auto,40px auto,320px 320px}
 .rug::before,.on-paper::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(rgba(7,12,32,.74),rgba(7,12,32,.74)),radial-gradient(ellipse at 50% 20%,rgba(120,150,255,.10),transparent 60%),radial-gradient(ellipse at center,transparent 45%,rgba(3,6,18,.7) 100%)}
 .rug::after,.on-paper::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.7;animation:twinkle 6s ease-in-out infinite alternate;
@@ -53,23 +55,34 @@ button{font:inherit;cursor:pointer;color:inherit}
   background-size:340px 340px}
 @keyframes twinkle{from{opacity:.35}to{opacity:.8}}
 .rug>*{position:relative;z-index:1}
-.moon{position:absolute;left:9%;top:90px;width:64px;height:64px;border-radius:50%;box-shadow:16px 10px 0 0 #EBD08A;filter:drop-shadow(0 0 18px rgba(235,208,138,.55));z-index:2;pointer-events:none;transform:rotate(-20deg)}
+.moon{position:absolute;left:8%;top:44%;width:64px;height:64px;border-radius:50%;box-shadow:16px 10px 0 0 #EBD08A;filter:drop-shadow(0 0 18px rgba(235,208,138,.55));z-index:2;pointer-events:none;transform:rotate(-20deg)}
+.divider{position:relative;height:1px;background:#0A1330;display:flex;justify-content:center;align-items:center;z-index:2}
+.divider::before{content:"";position:absolute;left:12%;right:12%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(216,180,122,.55),transparent)}
+.divider i{position:relative;width:14px;height:14px;background:#D8B47A;transform:rotate(45deg);box-shadow:0 0 0 4px #0A1330}
+.divider i::after{content:"";position:absolute;inset:0;background:#D8B47A;transform:rotate(45deg)}
+.dunes{position:relative;height:clamp(90px,12vw,170px);margin-top:-1px;background:#0A1330;overflow:hidden}
+.dunes svg{position:absolute;inset:0;width:100%;height:100%}
 .rborder{height:40px;background-image:var(--bandH);background-size:auto 40px;background-repeat:repeat-x;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
 /* hero rug: full composition */
 .hero-rug{position:relative;margin:0;overflow:hidden}
-.hero-rug .bt,.hero-rug .bb{position:absolute;left:0;right:0;height:40px;background-image:var(--bandH);background-size:auto 40px;background-repeat:repeat-x;z-index:2}
+.hero-rug .bt,.hero-rug .bb{position:absolute;left:0;right:0;height:56px;background-image:var(--bandH);background-size:auto 56px;background-repeat:repeat-x;z-index:2}
 .hero-rug .bt{top:0}.hero-rug .bb{bottom:0}
-.hero-rug .bl,.hero-rug .br{position:absolute;top:0;bottom:0;width:40px;background-image:var(--bandV);background-size:40px auto;background-repeat:repeat-y;z-index:1}
+.hero-rug .bl,.hero-rug .br{position:absolute;top:0;bottom:0;width:56px;background-image:var(--bandV);background-size:56px auto;background-repeat:repeat-y;z-index:1}
 .hero-rug .bl{left:0}.hero-rug .br{right:0}
-.hero-rug .inner{position:relative;margin:40px;padding:0;box-shadow:inset 0 0 0 1px rgba(201,164,92,.5)}
-.sp{position:absolute;width:clamp(150px,22vw,320px);aspect-ratio:1;background-image:var(--spandrel);background-size:100% 100%;pointer-events:none;opacity:.6}
+.hero-rug .inner{position:relative;margin:56px;padding:0;box-shadow:inset 0 0 0 7px #8E1F26,inset 0 0 0 9px #E6D2A3,inset 0 0 0 14px #0A1330,inset 0 0 0 15px #C49A4E}
+.hero-rug::before{background:linear-gradient(rgba(6,12,32,.22),rgba(6,12,32,.22)),radial-gradient(ellipse at 50% 45%,rgba(255,220,160,.10),transparent 60%),radial-gradient(ellipse at center,transparent 50%,rgba(4,8,22,.55) 100%) !important}
+.hero-rug::after{display:none}
+.hero-rug{background-color:#13204A;background-size:280px 280px;box-shadow:0 0 0 6px #0A1330}
+.fringe{background:repeating-linear-gradient(90deg,#EFE2C2 0 2px,#D9C59A 2px 4px,transparent 4px 7px) !important;height:22px;margin:0 3%;opacity:1}
+.fringe.top{transform:scaleY(-1)}
+.sp{position:absolute;width:clamp(150px,22vw,320px);aspect-ratio:1;background-image:var(--spandrel);background-size:100% 100%;pointer-events:none}
 .sp.tl{left:0;top:0}.sp.tr{right:0;top:0;transform:scaleX(-1)}.sp.bl{left:0;bottom:0;transform:scaleY(-1)}.sp.br{right:0;bottom:0;transform:scale(-1,-1)}
-.medal{position:absolute;opacity:.55;width:min(540px,50vw);aspect-ratio:440/520;background-image:var(--medallion);background-size:100% 100%;filter:drop-shadow(0 10px 30px rgba(0,0,0,.4));animation:medal 1.6s .1s var(--ease) both}
-@keyframes medal{from{opacity:0;transform:scale(.85) rotate(-6deg)}to{opacity:.55;transform:none}}
+.medal{position:absolute;opacity:1;width:min(540px,50vw);aspect-ratio:440/520;background-image:var(--medallion);background-size:100% 100%;filter:drop-shadow(0 10px 30px rgba(0,0,0,.4));animation:medal 1.6s .1s var(--ease) both}
+@keyframes medal{from{opacity:0;transform:scale(.85) rotate(-6deg)}to{opacity:1;transform:none}}
 .medal .halo{display:none}
 .fringe{height:26px;background:repeating-linear-gradient(90deg,#E9DCC0 0 3px,#D9C9A6 3px 5px,transparent 5px 9px);opacity:.9;
   mask-image:linear-gradient(180deg,#000 55%,transparent);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent)}
-.fringe.bot{transform:scaleY(-1)}
+.fringe.bot{transform:none}
 .band{height:30px;background-image:var(--band);background-size:auto 30px;background-repeat:repeat-x;background-color:var(--cream)}
 .band.dark{background-color:#E7D6B4}
 
@@ -105,15 +118,15 @@ button{font:inherit;cursor:pointer;color:inherit}
 .chip{font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid rgba(33,23,18,.3);background:rgba(255,255,255,.35)}
 .btn{display:inline-flex;align-items:center;gap:9px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:14.5px;text-decoration:none;border:1.5px solid currentColor;background:transparent;transition:transform .3s var(--ease),background .25s,color .25s}
 .btn:hover{transform:translateY(-2px)}
-.btn.fill{background:var(--thread);border-color:var(--thread);color:#fff}
-.btn.fill:hover{background:var(--wine);border-color:var(--wine)}
+.btn.fill{background:#D8B47A;border-color:#D8B47A;color:#0A1330}
+.btn.fill:hover{background:#ECCB91;border-color:#ECCB91}
 .btn.line:hover{background:var(--ink);color:var(--paper)}
 /* ---------- retro TV hero ---------- */
 .tvstage{position:relative;display:grid;place-items:center;min-height:600px;perspective:1600px}
 .tvstage .medal{left:50%;top:48%;translate:-50% -50%;width:min(560px,72vw)}
-.tvwrap{position:relative;z-index:1;width:min(100%,540px);animation:settle 1.2s var(--ease) both}
+.tvwrap{position:relative;z-index:1;width:min(100%,680px);animation:settle 1.2s var(--ease) both}
 @keyframes settle{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
-.tv{position:relative;display:grid;grid-template-columns:1fr 104px;gap:14px;padding:20px 18px 20px 20px;border-radius:24px;
+.tv{position:relative;display:grid;grid-template-columns:1fr 120px;gap:16px;padding:24px 20px 24px 24px;border-radius:24px;
   transform:rotateY(var(--ry,-14deg)) rotateX(var(--rx,5deg));transform-style:preserve-3d;transition:transform .5s var(--ease);
   background:linear-gradient(160deg,#E8E0CF,#CFC5AF 55%,#B3A88F);
   box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -5px 10px rgba(0,0,0,.18),
@@ -127,8 +140,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .ch{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8% 9%;opacity:0;transition:opacity .25s}
 .ch.on{opacity:1}
 .c1{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:6%;width:100%}
-.c1 h1 .arn{display:block;font-family:var(--ruqaa);font-weight:700;font-size:clamp(34px,4.4vw,60px);line-height:1.1;direction:rtl;color:#121a26}
-.c1 h1 .enn{display:block;font-family:var(--serif);font-weight:800;font-size:clamp(16px,1.7vw,22px);margin-top:2px;white-space:nowrap}
+.c1 h1 .arn{display:block;font-family:var(--ruqaa);font-weight:700;font-size:clamp(38px,5.4vw,76px);line-height:1.1;direction:rtl;color:#121a26}
+.c1 h1 .enn{display:block;font-family:var(--serif);font-weight:800;font-size:clamp(17px,2.1vw,28px);margin-top:2px;white-space:nowrap}
 .c1 .pic{aspect-ratio:3/4;border-radius:6px;overflow:hidden;background:#9FC3E6}
 .c1 .pic img{width:100%;height:100%;object-fit:cover;object-position:center 20%;filter:grayscale(1) contrast(1.25) brightness(1.1);mix-blend-mode:multiply}
 .tag1{margin-top:4%;font-family:var(--mono);font-size:clamp(9.5px,.9vw,11.5px);letter-spacing:.06em;text-transform:uppercase}
@@ -155,7 +168,17 @@ button{font:inherit;cursor:pointer;color:inherit}
 .dial:hover{transform:scale(1.05)}
 .dial:active{transform:scale(.96)}
 .dlbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#4b4335;margin-top:-6px}
-.grille{width:100%;flex:1;min-height:90px;border-radius:8px;background:repeating-linear-gradient(0deg,#3a332c 0 3px,transparent 3px 7px);opacity:.7}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%}
+.presets button{height:26px;border-radius:5px;border:none;font-family:var(--mono);font-size:11px;font-weight:600;color:#3b3226;background:linear-gradient(#efe8da,#cdc3ae);box-shadow:0 2px 0 #8d8169,inset 0 1px 0 #fff;transition:transform .15s,background .2s}
+.presets button:active{transform:translateY(2px);box-shadow:0 0 0 #8d8169}
+.presets button.on{background:linear-gradient(#e9c477,#c9a45c);color:#2a1f0e}
+.guide{list-style:none;width:100%;max-width:340px;text-align:left}
+.guide li{border-bottom:1px dashed rgba(18,26,38,.3)}
+.guide a{display:flex;gap:14px;padding:5px 2px;text-decoration:none;font-size:clamp(12px,1.25vw,15px)}
+.guide a:hover{background:rgba(255,255,255,.35)}
+.guide b{font-family:var(--mono);width:44px}
+.tvlinks a{font-weight:600}
+.grille{width:100%;flex:1;min-height:70px;border-radius:8px;background:repeating-linear-gradient(0deg,#3a332c 0 3px,transparent 3px 7px);opacity:.7}
 .pled{width:9px;height:9px;border-radius:50%;background:#ff4a3a;box-shadow:0 0 8px #ff4a3a}
 .sticker{position:absolute;left:-12px;bottom:18px;width:46px;height:46px;border-radius:50%;background:var(--saffron);color:var(--ink);display:grid;place-items:center;font-size:20px;transform:rotate(-14deg);box-shadow:0 4px 10px rgba(0,0,0,.35)}
   mask:linear-gradient(#000,#000) left/24px 100% no-repeat,radial-gradient(circle at 0 50%,#000 12px,transparent 13px) 18px 0/26px 26px repeat-y;filter:drop-shadow(0 3px 2px rgba(0,0,0,.25))}
@@ -165,13 +188,16 @@ button{font:inherit;cursor:pointer;color:inherit}
 .books i:nth-child(2){background:linear-gradient(90deg,#8B1E24,#6E1519);width:100%;margin-left:2%}
 .books i:nth-child(3){background:linear-gradient(90deg,#e9dfc9,#cfc1a2);width:98%}
 .tvwrap .cta{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
-.btn.light{color:var(--cream)}
+.btn.light{color:var(--cream);background:rgba(10,19,48,.8)}
 .btn.light:hover{background:var(--cream);color:var(--wine)}
 @media (max-width:860px){
   .tvstage{min-height:0}
   .tv{grid-template-columns:1fr;padding:14px;gap:10px;border-radius:20px;--ry:-6deg;--rx:3deg}
   .panel{flex-direction:row;border-left:0;border-top:2px solid rgba(0,0,0,.08);padding:10px 4px 0;justify-content:space-between}
-  .grille{min-height:30px;height:30px}
+  .grille{display:none}
+  .presets{grid-template-columns:repeat(6,minmax(26px,1fr));flex:1;gap:5px}
+  .panel .brand,.panel .dlbl{display:none}
+  .moon{display:none}
   .dial{width:52px;height:52px}
   .dlbl{margin:0}
   .bezel{padding:10px;border-radius:16px}
@@ -193,13 +219,13 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 /* ---------- section heads ---------- */
 .sh{text-align:center;margin-bottom:46px}
-.sh .ar{display:block;font-size:clamp(30px,3.6vw,46px);line-height:1.1;color:var(--saffron);font-weight:700}
-.sh h2{font-family:var(--serif);font-weight:700;font-style:italic;font-size:clamp(38px,5vw,64px);line-height:1.05;letter-spacing:-.01em}
+.sh .ar{display:block;font-size:clamp(28px,3.2vw,42px);line-height:1.1;color:#D8B47A;font-weight:700;margin-bottom:6px}
+.sh h2{font-family:var(--serif);font-weight:600;font-style:italic;font-size:clamp(36px,4.4vw,58px);line-height:1.05;letter-spacing:-.005em}
 .sh p{max-width:560px;margin:12px auto 0;opacity:.85}
 .sh .orn{display:block;width:210px;height:20px;margin:16px auto 0;background-image:var(--band);background-size:auto 20px;background-position:center;background-color:transparent}
 .on-paper .sh .ar{color:var(--thread)}
-.rug .sh{width:fit-content;max-width:100%;margin-left:auto;margin-right:auto;padding:26px 54px 22px;border-radius:50%/40%;background:radial-gradient(ellipse at center,rgba(7,12,32,.85) 30%,rgba(7,12,32,.6) 60%,transparent 74%);text-shadow:0 2px 12px rgba(0,0,0,.6)}
-.sec{padding:96px 0}
+.rug .sh{text-shadow:none}
+.sec{padding:110px 0}
 
 /* ---------- listening room ---------- */
 .room{display:grid;grid-template-columns:250px minmax(0,1.05fr) minmax(0,.85fr);gap:34px;align-items:start}
@@ -334,8 +360,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .lid .sleeve .cover-art .no{font-size:clamp(16px,2vw,24px)}
 
 /* ---------- paper sections ---------- */
-.on-paper{background:#0A1330;color:var(--cream);position:relative}
-.on-paper .sh .ar{color:var(--saffron)!important}
+.on-paper{background:#0D1838;color:var(--cream);position:relative}
+.on-paper .sh .ar{color:#D8B47A!important}
 .on-paper .chip{border-color:rgba(239,227,200,.3);background:rgba(239,227,200,.06)}
 .on-paper .orgs .lbl{color:rgba(239,227,200,.7)}
 .on-paper .more .btn:hover{background:var(--cream);color:var(--wine)}
@@ -546,7 +572,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .card .head{padding:16px 24px 12px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between}
 .card .head .ar{font-size:16px;letter-spacing:0;color:var(--thread);text-transform:none}
 
-footer{background:#060B1D;color:var(--cream);text-align:center;padding:26px 0 30px;font-size:13px}
+footer{background:#5E4126;color:var(--cream);text-align:center;padding:26px 0 30px;font-size:13px}
 footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:block;margin-bottom:4px}
 
 .totop{position:fixed;right:20px;bottom:20px;z-index:60;width:46px;height:46px;border-radius:50%;border:none;background:var(--saffron);color:var(--ink);font-size:18px;font-weight:700;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);opacity:0;translate:0 14px;pointer-events:none;transition:opacity .35s,translate .35s var(--ease)}
@@ -560,6 +586,12 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
 [data-theme=light] .ib:hover{background:var(--ink);color:var(--paper)}
 [data-theme=light] .mnav.open{background:var(--paper)}
 [data-theme=light] .rug{background-color:#E7D8BA;color:var(--ink)}
+[data-theme=light] .rug.sec{background:#F3E9D2 !important}
+[data-theme=light] .on-paper{background:#EDE1C6 !important}
+[data-theme=light] .divider,[data-theme=light] .divider i{background:#F3E9D2}
+[data-theme=light] .divider i{background:#B88A4E;box-shadow:0 0 0 4px #F3E9D2}
+[data-theme=light] .sh .ar{color:#9C6B33!important}
+[data-theme=light] .dunes{background:#F3E9D2}
 [data-theme=light] .on-paper{background:var(--paper);color:var(--ink)}
 [data-theme=light] .on-paper .sh .ar{color:var(--thread)!important}
 [data-theme=light] .on-paper .chip{border-color:rgba(33,23,18,.25);background:rgba(255,255,255,.35)}
@@ -611,9 +643,9 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
 @media (max-width:860px){
   .wrap{padding:0 18px}
   .sec{padding:72px 0}
-  .hero .inner{padding:40px 0 60px;margin:36px 36px}
-  .hero-rug .bt,.hero-rug .bb{height:36px;background-size:auto 36px}
-  .hero-rug .bl,.hero-rug .br{width:36px;background-size:36px auto}
+  .hero .inner{padding:40px 0 60px;margin:34px 30px}
+  .hero-rug .bt,.hero-rug .bb{height:34px;background-size:auto 34px}
+  .hero-rug .bl,.hero-rug .br{width:30px;background-size:30px auto}
   .side{min-height:360px}
   .medal{width:min(330px,80vw)}
   .hero-grid,.room,.about,.edu,.res,.contact{grid-template-columns:minmax(0,1fr)}
@@ -675,6 +707,7 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
     </nav>
     <div class="r">
       <a class="ib" href="https://www.linkedin.com/in/heba-alazzeh/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a>
+      <a class="ib" href="https://x.com/alazzehheba" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 1.2h3.7l-8 9.2 9.4 12.4h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9zm-1.3 19.5h2L6.5 3.2H4.3l13.3 17.5z"/></svg></a>
       <a class="ib" href="https://github.com/hebaalazzeh" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg></a>
       <button class="ib" id="themeBtn" aria-label="Switch to light mode"></button>
       <button class="ib menu" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -688,6 +721,7 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
 
 <main id="top">
 <!-- ============ HERO ============ -->
+<div class="fringe top" aria-hidden="true"></div>
 <section class="rug hero hero-rug">
   <div class="bt"></div><div class="bb"></div><div class="bl"></div><div class="br"></div>
   <div class="inner"><span class="sp tl"></span><span class="sp tr"></span><span class="sp bl"></span><span class="sp br"></span>
@@ -716,6 +750,26 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
               <p class="ar" lang="ar" style="font-size:24px">دفعة ٢٠٢٦ · جامعة بيركلي</p>
               <p>prev @ Google, Uber, Snapchat · AI research @ Stanford</p>
             </div>
+            <div class="ch" data-ch="4">
+              <p class="kick">Tonight's programme</p>
+              <ul class="guide">
+                <li><a href="#listen"><b>8:00</b>The Listening Room</a></li>
+                <li><a href="#highlights"><b>8:30</b>Highlights</a></li>
+                <li><a href="#research"><b>9:00</b>Research &amp; Publications</a></li>
+                <li><a href="#projects"><b>9:30</b>Projects</a></li>
+                <li><a href="#leadership"><b>10:00</b>Leadership</a></li>
+              </ul>
+            </div>
+            <div class="ch" data-ch="5">
+              <p class="kick">On the air</p>
+              <p class="big" style="font-size:clamp(18px,2vw,26px)">cs @ uc berkeley ✦ prev @ google, uber, snapchat</p>
+              <p>ai research @ stanford ✦ linkedIn next gen voices creator ✦ colorstack ✦ rtc ✦ gwc ✦ cal hacks ’26 ✦ ghc ’26 ✦ yc su ’26</p>
+            </div>
+            <div class="ch" data-ch="6">
+              <p class="kick">Call in · اتصل بنا</p>
+              <p class="big" style="font-size:clamp(18px,2.2vw,28px)">alazzehheba@gmail.com</p>
+              <p class="tvlinks"><a href="https://www.linkedin.com/in/heba-alazzeh/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/hebaalazzeh" target="_blank" rel="noopener">GitHub</a> · <a href="https://x.com/alazzehheba" target="_blank" rel="noopener">X @alazzehheba</a></p>
+            </div>
             <div class="osd" id="osd">CH 01</div>
             <div class="static" id="static"></div><div class="scan"></div><div class="crt"></div>
           </div>
@@ -724,6 +778,7 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
           <span class="brand">HEBA · هبة</span>
           <button class="dial" id="dial" aria-label="Change channel"><i></i></button>
           <span class="dlbl">Channel</span>
+          <div class="presets" id="presets" role="group" aria-label="Channels"></div>
           <div class="grille" aria-hidden="true"></div>
           <span class="pled"></span>
         </div>
@@ -737,6 +792,8 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
   </div>
   </div>
 </section>
+<div class="fringe bot" aria-hidden="true"></div>
+<div class="dunes" aria-hidden="true"><svg viewBox="0 0 1440 170" preserveAspectRatio="none"><defs><linearGradient id="dn1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2BE84"/><stop offset="1" stop-color="#B98A50"/></linearGradient><linearGradient id="dn2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C99A5E"/><stop offset="1" stop-color="#8E6436"/></linearGradient><linearGradient id="dn3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9C7044"/><stop offset="1" stop-color="#5E4126"/></linearGradient><linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070D22"/><stop offset="1" stop-color="#1A2350"/></linearGradient></defs><rect width="1440" height="170" fill="url(#dsky)"/><path d="M0 110C180 60 330 70 480 100S800 150 960 105 1260 40 1440 80V170H0Z" fill="url(#dn1)" opacity=".9"/><path d="M0 135C220 100 420 115 620 135S980 160 1160 125 1360 110 1440 120V170H0Z" fill="url(#dn2)"/><path d="M0 160C260 140 520 150 760 158S1200 150 1440 156V170H0Z" fill="url(#dn3)"/></svg></div>
 <div class="ticker" aria-label="CS at UC Berkeley, previously at Google, Uber, Snapchat"><div class="row" id="ticker"></div></div>
 
 <!-- ============ LISTENING ROOM ============ -->
@@ -768,7 +825,7 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
     </div>
   </div>
 </section>
-<div class="rborder"></div>
+<div class="divider" aria-hidden="true"><i></i></div>
 
 <!-- ============ ABOUT ============ -->
 <section class="on-paper sec" id="about">
@@ -787,7 +844,7 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
     <div class="orgs"><div class="lbl">Organizations &amp; Companies</div><div class="marq"><div class="row" id="orgRow"></div></div></div>
   </div>
 </section>
-<div class="rborder"></div>
+<div class="divider" aria-hidden="true"><i></i></div>
 
 <!-- ============ HIGHLIGHTS ============ -->
 <section class="rug sec" id="highlights">
@@ -805,7 +862,7 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
     </div>
   </div>
 </section>
-<div class="rborder"></div>
+<div class="divider" aria-hidden="true"><i></i></div>
 
 <!-- ============ EDUCATION ============ -->
 <section class="on-paper sec" id="education">
@@ -814,7 +871,7 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
     <div class="edu" id="edu"></div>
   </div>
 </section>
-<div class="rborder"></div>
+<div class="divider" aria-hidden="true"><i></i></div>
 
 <!-- ============ RESEARCH ============ -->
 <section class="rug sec" id="research">
@@ -823,7 +880,7 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
     <div class="res" id="res"></div>
   </div>
 </section>
-<div class="rborder"></div>
+<div class="divider" aria-hidden="true"><i></i></div>
 
 <!-- ============ PROJECTS ============ -->
 <section class="on-paper sec" id="projects">
@@ -833,7 +890,7 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
     <div class="more"><button class="btn line" id="projMore"></button></div>
   </div>
 </section>
-<div class="rborder"></div>
+<div class="divider" aria-hidden="true"><i></i></div>
 
 <!-- ============ LEADERSHIP ============ -->
 <section class="rug sec" id="leadership">
@@ -843,7 +900,7 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
     <div class="more"><button class="btn line" id="leadMore"></button></div>
   </div>
 </section>
-<div class="rborder"></div>
+<div class="divider" aria-hidden="true"><i></i></div>
 
 <!-- ============ SKILLS ============ -->
 <section class="on-paper sec" id="skills">
@@ -852,7 +909,7 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
     <div class="patches" id="patches"></div>
   </div>
 </section>
-<div class="rborder"></div>
+<div class="divider" aria-hidden="true"><i></i></div>
 
 <!-- ============ CERTIFICATIONS ============ -->
 <section class="rug sec" id="certifications">
@@ -862,7 +919,7 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
     <div class="more"><button class="btn line" id="certMore"></button></div>
   </div>
 </section>
-<div class="rborder"></div>
+<div class="divider" aria-hidden="true"><i></i></div>
 
 <!-- ============ RECOMMENDATIONS ============ -->
 <section class="rug sec" id="recommendations">
@@ -875,7 +932,7 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
     </div>
   </div>
 </section>
-<div class="rborder"></div>
+<div class="divider" aria-hidden="true"><i></i></div>
 
 <!-- ============ CONTACT ============ -->
 <section class="rug sec" id="contact">
@@ -890,12 +947,13 @@ footer .ar{font-family:var(--ruqaa);font-size:22px;color:var(--saffron);display:
       <a href="mailto:alazzehheba@gmail.com"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>alazzehheba@gmail.com<span class="go">→</span></a>
       <a href="https://www.linkedin.com/comm/mynetwork/discovery-see-all?usecase=PEOPLE_FOLLOWS&followMember=heba-alazzeh" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span>Follow on LinkedIn<span class="go">→</span></a>
       <a href="https://github.com/hebaalazzeh" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg></span>GitHub<span class="go">→</span></a>
+      <a href="https://x.com/alazzehheba" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 1.2h3.7l-8 9.2 9.4 12.4h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9zm-1.3 19.5h2L6.5 3.2H4.3l13.3 17.5z"/></svg></span>@alazzehheba on X<span class="go">→</span></a>
     </div>
   </div>
-  <div class="fringe bot" style="margin-top:80px"></div>
 </section>
 </main>
 
+<div class="dunes" aria-hidden="true" style="transform:scaleX(-1)"><svg viewBox="0 0 1440 170" preserveAspectRatio="none"><rect width="1440" height="170" fill="#0A1330"/><path d="M0 110C180 60 330 70 480 100S800 150 960 105 1260 40 1440 80V170H0Z" fill="#C99A5E" opacity=".85"/><path d="M0 135C220 100 420 115 620 135S980 160 1160 125 1360 110 1440 120V170H0Z" fill="#9C7044"/><path d="M0 160C260 140 520 150 760 158S1200 150 1440 156V170H0Z" fill="#5E4126"/></svg></div>
 <footer><span class="ar">هبة العزة</span>&copy; <span id="yr">2026</span> Heba Alazzeh</footer>
 
 <script>
@@ -924,7 +982,7 @@ function pix(w, h, cell, fn, mode){
 const R='#A3161C', K='#1A1311', CR='#EFE3C8', OC='#C38B3A';
 
 /* ================= PERSIAN RUG (vector florals) ================= */
-const P = {field:'#0D1733', field2:'#0A1229', crim:'#1A2858', crim2:'#121D45', cream:'#C9A45C', salmon:'#6E5F3E', navy:'#091026', ochre:'#2B3B6E', sage:'#1F2D59', pink:'#2E4074', ink:'#1B1512', bandBg:'#0A1229', gold:'#C9A45C'};
+const P = {field:'#13204A', field2:'#0E1838', crim:'#8E1F26', crim2:'#6A161C', cream:'#E6D2A3', salmon:'#C98A5C', navy:'#0A1330', ochre:'#C49A4E', sage:'#4F7069', pink:'#B98A8E', ink:'#1B1512', bandBg:'#E6D2A3', gold:'#8E1F26'};
 const svgURL = (w,h,body,vb) => `url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${vb||`0 0 ${w} ${h}`}">${body}</svg>`)}')`;
 function rosette(cx,cy,r,n,c1,c2,c3){
   let s=`<g transform="translate(${cx} ${cy})">`;
@@ -1582,12 +1640,16 @@ siftFx();
   const chs=[...document.querySelectorAll('#screen .ch')], st=$('#static'), osd=$('#osd'); let c=0, tvTimer, osdT;
   function tune(n){
     st.classList.add('on'); osd.textContent='CH '+String(n+1).padStart(2,'0'); osd.classList.add('show'); clearTimeout(osdT);
-    $('#dial i').style.rotate=(n*60)+'deg';
+    $('#dial i').style.rotate=(n*(360/chs.length))+'deg';
+    document.querySelectorAll('#presets button').forEach((b,k)=>b.classList.toggle('on',k===n));
     setTimeout(()=>{ chs.forEach((el,k)=>el.classList.toggle('on',k===n)); st.classList.remove('on'); }, reduce?0:260);
     osdT=setTimeout(()=>osd.classList.remove('show'),1600); c=n;
   }
-  const auto=()=>{ clearInterval(tvTimer); if(!reduce) tvTimer=setInterval(()=>tune((c+1)%chs.length),6500); };
+  const auto=()=>{ clearInterval(tvTimer); if(!reduce) tvTimer=setInterval(()=>tune((c+1)%chs.length),7000); };
   $('#dial').onclick=()=>{ tune((c+1)%chs.length); auto(); };
+  $('#presets').innerHTML=chs.map((_,k)=>`<button aria-label="Channel ${k+1}">${k+1}</button>`).join('');
+  $('#presets').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; tune([...b.parentNode.children].indexOf(b)); auto(); });
+  document.querySelector('#presets button').classList.add('on');
   osd.classList.add('show'); osdT=setTimeout(()=>osd.classList.remove('show'),1800); auto();
 }
 
