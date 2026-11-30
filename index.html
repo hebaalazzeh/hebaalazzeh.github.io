@@ -73,7 +73,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .hero-rug .bl{left:0}.hero-rug .br{right:0}
 .hero-rug .inner{position:relative;z-index:1;margin:var(--rugB,64px);padding:0}
 .hrug{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
-.hero-rug{background:#0B2A25!important}
+.hero-rug{background:#070D22!important}
 .hero-rug::before{display:none!important}
 .hero-rug::before{background:linear-gradient(rgba(6,12,32,.22),rgba(6,12,32,.22)),radial-gradient(ellipse at 50% 45%,rgba(255,220,160,.10),transparent 60%),radial-gradient(ellipse at center,transparent 50%,rgba(4,8,22,.55) 100%) !important}
 .hero-rug::after{display:none}
@@ -1904,7 +1904,7 @@ siftFx();
 
 /* ================= Header carpet: one composed rug, drawn to fit ================= */
 {
-  const C={edge:'#0B2A25',field:'#0E3B34',field2:'#12463E',cream:'#EAD9B4',cream2:'#F3E7CC',terra:'#B97A4E',terra2:'#9C6239',red:'#8E1F26',red2:'#A8323A',rose:'#C9858A',blue:'#7FA5A6',navy:'#1E2A48',gold:'#C9A15A',sage:'#5E8A74'};
+  const C={edge:'#070D22',field:'#0F1A3E',field2:'#16245A',cream:'#EAD9B4',cream2:'#F3E7CC',terra:'#B97A4E',terra2:'#9C6239',red:'#8E1F26',red2:'#A8323A',rose:'#C9858A',blue:'#7FA5A6',navy:'#1E2A48',gold:'#C9A15A',sage:'#4F6F9A'};
   const host=document.querySelector('.hero-rug'); const svgNS='http://www.w3.org/2000/svg';
   const el=document.createElementNS(svgNS,'svg'); el.setAttribute('class','hrug'); el.setAttribute('aria-hidden','true'); host.prepend(el);
   const flower=(x,y,r,p,c1,c2,rot=0)=>{ let s=`<g transform="translate(${x} ${y}) rotate(${rot})">`; for(let i=0;i<p;i++) s+=`<ellipse cy="${-r*.55}" rx="${r*.3}" ry="${r*.5}" fill="${c1}" transform="rotate(${i*360/p})"/>`; return s+`<circle r="${r*.3}" fill="${c2}"/></g>`; };
