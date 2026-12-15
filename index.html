@@ -388,6 +388,12 @@ footer a:hover{color:var(--accent)}
 }
 @media (max-width:340px){nav a.nl{padding:8px 7px;font-size:12px}}
 .about-h{font-size:clamp(44px,6.4vw,104px);line-height:.92;letter-spacing:-.05em;font-weight:500}
+.about-ar{font-family:var(--serif);font-size:clamp(22px,2vw,30px);color:var(--fg3);margin-top:14px;text-align:left}
+.glance{margin-top:clamp(28px,3.5vw,44px);border-top:1px solid var(--fg);max-width:520px}
+.glance div{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line2);align-items:baseline}
+.glance dt{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--fg3)}
+.glance dd{font-size:15.5px;color:var(--fg)}
+@media (max-width:420px){.glance div{grid-template-columns:1fr;gap:4px}}
 </style>
 </head>
 <body>
@@ -457,9 +463,17 @@ footer a:hover{color:var(--accent)}
     <div>
       <span class="num eyebrow">01 / About</span>
       <h2 class="about-h split">Hi, I'm <span class="serif">Heba.</span></h2>
+      <p class="about-ar rv" lang="ar" dir="rtl">هبة العزة</p>
+      <dl class="glance rv">
+        <div><dt>Based in</dt><dd>San Francisco Bay Area</dd></div>
+        <div><dt>Studying</dt><dd>Computer Science, UC Berkeley · Dec 2026</dd></div>
+        <div><dt>Leading</dt><dd>Muslim Tech Collaborative, as president</dd></div>
+        <div><dt>Building with</dt><dd>Python, LLMs, Google Cloud, React</dd></div>
+        <div><dt>Most proud of</dt><dd>The communities I've helped grow</dd></div>
+      </dl>
     </div>
     <div class="side rv">
-      <p>Hi, I'm Heba! I'm a Computer Science student at UC Berkeley who is passionate about building accessible, impactful technology, and using software to solve real-world problems.</p>
+      <p>I'm a Computer Science student at UC Berkeley who is passionate about building accessible, impactful technology, and using software to solve real-world problems.</p>
       <p>I started college at 16, then transferred from the College of San Mateo to UC Berkeley for Computer Science, and I've moved between engineering, research and organizing ever since.</p>
       <div class="stats">
         <div class="stat"><div class="n" data-count="4.0" data-dec="1">0</div><div class="l">GPA at UC Berkeley</div></div>
