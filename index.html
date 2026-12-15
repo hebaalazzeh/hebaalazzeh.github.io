@@ -421,6 +421,15 @@ h1.name{font-size:clamp(46px,calc((100vw - 2*var(--pad)) / 6.3),230px);line-heig
 .loaded .hero::before{animation:lightson 2.2s ease forwards .15s}
 @keyframes lightson{0%{opacity:0}10%{opacity:.55}14%{opacity:.12}24%{opacity:.75}30%{opacity:.4}100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.ch,.ch.dot,.rule,.name-ar,.seq>*{opacity:1!important;filter:none!important;transform:none!important;transition:none!important}.hero::before{opacity:1;animation:none!important}}
+/* ===== cursor glow ===== */
+.cursor-glow{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:60;background:radial-gradient(circle,var(--glow) 0%,var(--glow-soft) 32%,transparent 68%);opacity:0;transition:opacity .5s ease;will-change:transform;mix-blend-mode:screen}
+html[data-theme="light"] .cursor-glow{mix-blend-mode:multiply;background:radial-gradient(circle,rgba(222,168,92,.28) 0%,rgba(222,168,92,.1) 34%,transparent 68%)}
+.cursor-glow.on{opacity:1}
+.pcard,.ecard,.heat,.lit{--mx:50%;--my:50%}
+.pcard:hover,.ecard:hover{background-image:radial-gradient(420px circle at var(--mx) var(--my),var(--glow-soft),transparent 62%)}
+.heat:hover{background-image:radial-gradient(520px circle at var(--mx) var(--my),var(--glow-soft),transparent 62%),linear-gradient(180deg,var(--card),transparent 140%)}
+.lit:hover{background-image:radial-gradient(460px circle at var(--mx) var(--my),var(--glow-soft),transparent 62%),linear-gradient(150deg,var(--card2),var(--card))}
+@media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cursor-glow{display:none}}
 </style>
 </head>
 <body>
@@ -612,6 +621,17 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 requestAnimationFrame(()=>document.body.classList.add('loaded'));
 
+
+/* ---------- cursor glow ---------- */
+(()=>{if(RM||matchMedia('(hover: none), (pointer: coarse)').matches)return;
+  const g=document.createElement('div');g.className='cursor-glow';g.setAttribute('aria-hidden','true');document.body.append(g);
+  let x=innerWidth/2,y=innerHeight/2,tx=x,ty=y,run=false;
+  const loop=()=>{x+=(tx-x)*.14;y+=(ty-y)*.14;g.style.transform=`translate3d(${x}px,${y}px,0)`;if(Math.abs(tx-x)+Math.abs(ty-y)>.3)requestAnimationFrame(loop);else run=false};
+  addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;g.classList.add('on');if(!run){run=true;requestAnimationFrame(loop)}
+    const c=e.target.closest&&e.target.closest('.pcard,.ecard,.heat,.lit');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}},{passive:true});
+  document.addEventListener('pointerleave',()=>g.classList.remove('on'));
+  addEventListener('blur',()=>g.classList.remove('on'));
+})();
 
 /* ---------- theme ---------- */
 const themeBtn=$('#themeBtn');
