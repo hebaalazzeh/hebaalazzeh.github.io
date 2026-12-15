@@ -425,10 +425,10 @@ h1.name{font-size:clamp(46px,calc((100vw - 2*var(--pad)) / 6.3),230px);line-heig
 .cursor-glow{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:60;background:radial-gradient(circle,var(--glow) 0%,var(--glow-soft) 32%,transparent 68%);opacity:0;transition:opacity .5s ease;will-change:transform;mix-blend-mode:screen}
 html[data-theme="light"] .cursor-glow{mix-blend-mode:multiply;background:radial-gradient(circle,rgba(222,168,92,.28) 0%,rgba(222,168,92,.1) 34%,transparent 68%)}
 .cursor-glow.on{opacity:1}
-.pcard,.ecard,.heat,.lit{--mx:50%;--my:50%}
-.pcard:hover,.ecard:hover{background-image:radial-gradient(420px circle at var(--mx) var(--my),var(--glow-soft),transparent 62%)}
-.heat:hover{background-image:radial-gradient(520px circle at var(--mx) var(--my),var(--glow-soft),transparent 62%),linear-gradient(180deg,var(--card),transparent 140%)}
-.lit:hover{background-image:radial-gradient(460px circle at var(--mx) var(--my),var(--glow-soft),transparent 62%),linear-gradient(150deg,var(--card2),var(--card))}
+/* letters react to the cursor once the intro has played */
+.intro-done .ch{transition:transform .35s var(--ease),text-shadow .35s ease,color .35s ease;transition-delay:0s;transform:translateY(calc(var(--p,0) * -.06em));text-shadow:0 0 calc(var(--p,0) * 34px) var(--glow)}
+.intro-done .ch.dot{transform:translateY(calc(var(--p,0) * -.06em)) scale(calc(1 + var(--p,0) * .25))}
+#contact .split.in .w>span{transition:transform .35s var(--ease),text-shadow .35s ease,opacity .9s ease;transform:translateY(calc(var(--p,0) * -.08em));text-shadow:0 0 calc(var(--p,0) * 30px) var(--glow)}
 @media (hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.cursor-glow{display:none}}
 </style>
 </head>
@@ -627,8 +627,16 @@ requestAnimationFrame(()=>document.body.classList.add('loaded'));
   const g=document.createElement('div');g.className='cursor-glow';g.setAttribute('aria-hidden','true');document.body.append(g);
   let x=innerWidth/2,y=innerHeight/2,tx=x,ty=y,run=false;
   const loop=()=>{x+=(tx-x)*.14;y+=(ty-y)*.14;g.style.transform=`translate3d(${x}px,${y}px,0)`;if(Math.abs(tx-x)+Math.abs(ty-y)>.3)requestAnimationFrame(loop);else run=false};
-  addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;g.classList.add('on');if(!run){run=true;requestAnimationFrame(loop)}
-    const c=e.target.closest&&e.target.closest('.pcard,.ecard,.heat,.lit');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')}},{passive:true});
+  const zones='.hero,.contact';let near=[];
+  setTimeout(()=>document.body.classList.add('intro-done'),3200);
+  addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY;
+    const z=e.target.closest&&e.target.closest(zones);
+    g.classList.toggle('on',!!z);if(z&&!run){run=true;requestAnimationFrame(loop)}
+    near.forEach(el=>el.style.removeProperty('--p'));near=[];
+    if(!z)return;
+    const els=z.matches('.hero')?(document.body.classList.contains('intro-done')?z.querySelectorAll('.ch'):[]):z.querySelectorAll('.split .w>span');
+    els.forEach(el=>{const r=el.getBoundingClientRect();const d=Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2));const p=Math.max(0,1-d/260);if(p>0){el.style.setProperty('--p',p.toFixed(3));near.push(el)}});
+  },{passive:true});
   document.addEventListener('pointerleave',()=>g.classList.remove('on'));
   addEventListener('blur',()=>g.classList.remove('on'));
 })();
