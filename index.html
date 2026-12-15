@@ -193,9 +193,9 @@ section.block{padding:clamp(64px,7.5vw,112px) var(--pad);position:relative}
 .sec-head p{color:var(--fg2);max-width:440px;font-weight:300;font-size:17px;justify-self:end}
 .num{display:flex;align-items:center;gap:12px;margin-bottom:22px}
 .num::after{content:"";height:1px;width:48px;background:var(--accent);opacity:.6}
-.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em .12em .2em .02em;margin:-.04em -.12em -.2em -.02em}
-.split .w>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s var(--ease)}
-.split.in .w>span{transform:none}
+.split .w{display:inline-block;vertical-align:top}
+.split .w>span{display:inline-block;opacity:0;transform:translateY(.35em);transition:opacity .9s ease,transform 1.1s var(--ease)}
+.split.in .w>span{opacity:1;transform:none}
 
 /* about */
 .about{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(40px,7vw,120px);align-items:start}
