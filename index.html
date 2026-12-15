@@ -602,7 +602,7 @@ h1.name{font-size:clamp(46px,calc((100vw - 2*var(--pad)) / 6.3),230px);line-heig
 </main>
 
 <footer>
-  <span>© <span id="year">2026</span> Heba Alazzeh</span>
+  <span>© 2027 Heba Alazzeh</span>
   <span>LOCKED IN</span>
   <a href="#top">Back to top ↑</a>
 </footer>
@@ -611,7 +611,7 @@ h1.name{font-size:clamp(46px,calc((100vw - 2*var(--pad)) / 6.3),230px);line-heig
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 requestAnimationFrame(()=>document.body.classList.add('loaded'));
-$('#year').textContent=new Date().getFullYear();
+
 
 /* ---------- theme ---------- */
 const themeBtn=$('#themeBtn');
