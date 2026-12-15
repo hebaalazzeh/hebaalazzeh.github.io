@@ -24,7 +24,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@alazzehheba">
 <meta name="twitter:creator" content="@alazzehheba">
-<link rel="preload" as="image" href="assets/heba-hero.jpg" fetchpriority="high">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Heba Alazzeh", "alternateName": "هبة العزة", "url": "https://hebaalazzeh.com/", "image": "https://hebaalazzeh.com/assets/heba-hero.jpg", "jobTitle": "Software Engineer & AI Researcher", "description": "Computer Science student at UC Berkeley building accessible, impactful technology. Previously at Google, Uber and Snapchat; AI research at Stanford.", "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of California, Berkeley"}, {"@type": "CollegeOrUniversity", "name": "College of San Mateo"}], "knowsAbout": ["Software Engineering", "Artificial Intelligence", "Large Language Models", "Retrieval-Augmented Generation", "Augmented Reality", "Python", "Google Cloud"], "memberOf": [{"@type": "Organization", "name": "Muslim Tech Collaborative at UC Berkeley"}, {"@type": "Organization", "name": "ColorStack"}, {"@type": "Organization", "name": "Girls Who Code"}], "sameAs": ["https://www.linkedin.com/in/heba-alazzeh/", "https://github.com/hebaalazzeh", "https://x.com/alazzehheba"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -389,12 +388,34 @@ footer a:hover{color:var(--accent)}
 @media (max-width:340px){nav a.nl{padding:8px 7px;font-size:12px}}
 .about-h{font-size:clamp(44px,6.4vw,104px);line-height:.92;letter-spacing:-.05em;font-weight:500}
 .about-ar{font-family:var(--serif);font-size:clamp(22px,2vw,30px);color:var(--fg3);margin-top:14px;text-align:left}
-.about-photo{margin:clamp(24px,3vw,40px) 0 0;width:min(100%,400px);aspect-ratio:4/5;border-radius:999px 999px 22px 22px;overflow:hidden;position:relative;box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 35%,transparent),0 0 0 10px var(--bg),0 0 0 11px color-mix(in srgb,var(--accent) 20%,transparent),0 30px 90px -30px var(--glow)}
-.about-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;transition:transform 1.4s var(--ease)}
-.about-photo:hover img{transform:scale(1.04)}
-.about-photo::before{content:"";position:absolute;inset:10px;border-radius:999px 999px 14px 14px;border:1px solid rgba(255,236,200,.38);z-index:2;pointer-events:none}
+.about-photo{margin:clamp(28px,3vw,44px) 14px 14px 0;width:min(calc(100% - 14px),400px);aspect-ratio:4/5;position:relative}
+.about-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;border-radius:28px 28px 28px 120px;display:block;position:relative;z-index:1;box-shadow:0 30px 80px -34px var(--glow);transition:transform .9s var(--ease)}
+.about-photo::before{content:"";position:absolute;inset:0;border-radius:28px 28px 28px 120px;border:1px solid color-mix(in srgb,var(--accent) 60%,transparent);transform:translate(14px,14px);transition:transform .9s var(--ease)}
+.about-photo:hover img{transform:translate(-4px,-4px)}
+.about-photo:hover::before{transform:translate(18px,18px)}
 html[data-theme="light"] .about-photo img{filter:brightness(1.06) saturate(.96)}
 @media (max-width:860px){.about-photo{width:min(100%,360px)}}
+/* ===== name-only hero + intro ===== */
+.hero{justify-content:center}
+.hero-main{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:clamp(24px,7vh,96px)}
+h1.name{font-size:clamp(46px,calc((100vw - 2*var(--pad)) / 6.3),230px);line-height:.95;letter-spacing:-.055em;font-weight:500;white-space:nowrap;color:var(--fg)}
+.ch{display:inline-block;opacity:0;filter:blur(16px);transform:translateY(.32em) scale(.96);transition:opacity 1s ease,filter 1.2s ease,transform 1.4s var(--ease);transition-delay:calc(.45s + var(--i) * 60ms)}
+.sp{display:inline-block;width:.24em}
+.ch.dot{color:var(--accent);transform:translateY(-.6em) scale(0);transition:opacity .5s ease,filter .5s ease,transform .9s cubic-bezier(.34,1.56,.64,1);transition-delay:1.35s}
+.loaded .ch{opacity:1;filter:blur(0);transform:none}
+.rule{display:block;height:1px;width:min(620px,62%);margin-top:clamp(18px,2.4vw,30px);background:linear-gradient(90deg,transparent,var(--accent),transparent);transform:scaleX(0);transition:transform 1.6s var(--ease) 1.25s}
+.loaded .rule{transform:scaleX(1)}
+.name-ar{font-family:var(--serif);font-size:clamp(20px,2vw,28px);color:var(--fg3);margin-top:14px;opacity:0;transition:opacity 1.2s ease 1.6s}
+.loaded .name-ar{opacity:1}
+.seq>*{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform 1s var(--ease)}
+.seq>*:nth-child(1){transition-delay:1.7s}.seq>*:nth-child(2){transition-delay:1.85s}.seq>*:nth-child(3){transition-delay:2s}
+.loaded .seq>*{opacity:1;transform:none}
+.hero-under{margin-top:clamp(28px,3.5vw,44px)}
+/* chandelier glow "lights on" */
+.hero::before{opacity:0}
+.loaded .hero::before{animation:lightson 2.2s ease forwards .15s}
+@keyframes lightson{0%{opacity:0}10%{opacity:.55}14%{opacity:.12}24%{opacity:.75}30%{opacity:.4}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ch,.ch.dot,.rule,.name-ar,.seq>*{opacity:1!important;filter:none!important;transform:none!important;transition:none!important}.hero::before{opacity:1;animation:none!important}}
 </style>
 </head>
 <body>
@@ -416,13 +437,12 @@ html[data-theme="light"] .about-photo img{filter:brightness(1.06) saturate(.96)}
 
 <header class="hero">
   <div class="bokeh" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <h1 class="sr-only">Heba Alazzeh</h1>
-  <div class="stage" aria-hidden="true">
-    <span class="word l"><span class="ln"><span>Heba</span></span></span>
-    <figure class="arch"><img id="heroImg" src="assets/heba-hero.jpg" alt="Heba Alazzeh" fetchpriority="high"></figure>
-    <span class="word r"><span class="ln"><span>Alazzeh<span class="serif">.</span></span></span></span>
+  <div class="hero-main">
+    <h1 class="name" aria-label="Heba Alazzeh"><span aria-hidden="true"><span class="ch" style="--i:0">H</span><span class="ch" style="--i:1">e</span><span class="ch" style="--i:2">b</span><span class="ch" style="--i:3">a</span><span class="sp"> </span><span class="ch" style="--i:5">A</span><span class="ch" style="--i:6">l</span><span class="ch" style="--i:7">a</span><span class="ch" style="--i:8">z</span><span class="ch" style="--i:9">z</span><span class="ch" style="--i:10">e</span><span class="ch" style="--i:11">h</span><span class="ch dot" style="--i:12">.</span></span></h1>
+    <span class="rule" aria-hidden="true"></span>
+    <p class="name-ar" lang="ar" dir="rtl">هبة العزة</p>
   </div>
-  <div class="hero-under">
+  <div class="hero-under seq">
     <span class="status"><i></i>cs @ uc berkeley ✦ prev @ google, uber, snapchat</span>
     <p class="hero-blurb">I build software that serves people, and communities that help more people build it.</p>
     <div class="hero-cta"><a class="btn amber" href="#timeline">See the journey ↓</a><a class="btn line" href="#contact">Get in touch</a></div>
@@ -464,7 +484,6 @@ html[data-theme="light"] .about-photo img{filter:brightness(1.06) saturate(.96)}
     <div>
       <span class="num eyebrow">01 / About</span>
       <h2 class="about-h split">Hi, I'm <span class="serif">Heba.</span></h2>
-      <p class="about-ar rv" lang="ar" dir="rtl">هبة العزة</p>
       <figure class="about-photo rv"><img src="assets/heba-about.jpg" alt="Heba Alazzeh" loading="lazy"></figure>
     </div>
     <div class="side rv">
@@ -663,8 +682,8 @@ function renderHeat(data){
   $('#hsrc').textContent=data.live?'Live from GitHub':'From GitHub · '+new Date(data.asOf+'T00:00').toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric'});
   const hs=document.querySelector('.heat-scroll');hs.scrollLeft=hs.scrollWidth;
   // intro wave
-  cells.forEach(c=>{const delay=RM?0:(c._col*14+c._row*22);setTimeout(()=>c.classList.add('on'),delay+250)});
-  setTimeout(()=>countUp($('#hcount'),data.total,{dur:1800}),300);
+  cells.forEach(c=>{const delay=RM?0:(c._col*14+c._row*22);setTimeout(()=>c.classList.add('on'),delay+(RM?0:1700))});
+  setTimeout(()=>countUp($('#hcount'),data.total,{dur:1800}),RM?0:1700);
   // tooltip
   const tip=$('#tip');
   grid.addEventListener('mousemove',e=>{const c=e.target.closest('.cell');if(!c){tip.style.opacity=0;return}
@@ -790,7 +809,7 @@ function onScroll(){
   const h=document.documentElement;progress.style.transform=`scaleX(${h.scrollTop/(h.scrollHeight-h.clientHeight)})`;
   let cur=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=i});
   navLinks.forEach((a,i)=>a.classList.toggle('active',i===cur));
-  if(!RM){const hi=$('#heroImg');const y=Math.min(scrollY,innerHeight);hi.style.setProperty('--py',`${-y*0.08}px`);}
+  if(!RM&&$('#heroImg')){const hi=$('#heroImg');const y=Math.min(scrollY,innerHeight);hi.style.setProperty('--py',`${-y*0.08}px`);}
   updateTimeline();ticking=false;
 }
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
